@@ -23,4 +23,7 @@ Application web qui sert de carnet à la trésorière d'une tontine tournante, a
 - Données d'exemple et `MENTION` : `src/donnees.js`. Sauvegarde sur le téléphone : `src/stockage.js` (`lireTontine`, `ecrireTontine`, `reinitialiser`).
 - Membres et règles : `src/membres.js` ; téléphones avec indicatif pays : `src/telephone.js` et `src/composants/ChampTelephone.jsx`.
 - Calcul des tours et de la caisse (issu du POC, testé) : `src/calcul.js`. Toute modification passe par `enregistrer` dans `App.jsx`, qui appelle `synchroniser`. Changer une règle de calcul = changer d'abord ses tests.
-- Règle : un membre qui a déjà reçu la caisse ne peut pas être retiré (`peutRetirer`). Un tour remis ne change plus de bénéficiaire.
+- Règles : un membre qui a déjà reçu la caisse ne peut pas être retiré, ni le bénéficiaire du tour en cours une fois des cotisations notées (`peutRetirer`) ; pas de nouveau membre après la première remise (`peutAjouter`) ; un tour remis ne change plus de bénéficiaire.
+- Le passé ne bouge jamais : chaque cotisation garde son montant, chaque remise son `montantRemis`. Un membre qui part est marqué `parti` (`membresActifs`), jamais supprimé. Changer la cotisation n'est permis qu'au début d'un tour, et le rythme ou le départ qu'avant la première remise (`verifierChangementRegles`).
+- Copie de sécurité (`src/composants/Sauvegarde.jsx`), carnet vide et nouveau cycle dans Réglages ; données abîmées mises de côté (`estUneTontine`) ; écran de secours (`src/composants/EcranDeSecours.jsx`) ; navigation par l'adresse (`src/navigation.js`).
+- Accessibilité : zones de 44 px (`petit-bouton`, `min-h-11`), bords en `encre/60`, champs en 16 px, `aria-label` explicites sur les boutons répétés, `role="alert"` / `role="status"`.

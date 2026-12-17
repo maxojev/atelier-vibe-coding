@@ -20,3 +20,9 @@ Application web de prise de rendez-vous pour un salon de coiffure, au Bénin ou 
 - Dans ce MVP, les données restent sur l'appareil : la cliente et le salon utilisent le même téléphone (onglets Rendez-vous et Agenda). L'agenda n'est pas protégé. Un vrai salon aurait besoin d'un serveur et d'une connexion du salon : c'est la version 2.
 - Le style est volontairement sobre et sans couleur. Le groupe lui donne une identité visuelle qui correspond à son angle. Tout le style est dans `src/index.css` : couleurs et police dans `@theme`, formes des éléments (`carte`, `bouton`, `bouton-principal`, `champ`, `choix`, `statut`) dans `@layer components`. Utilise ces classes plutôt que de répéter des styles dans les pages. Ne choisis pas un style à sa place : demande-lui sa cible et l'ambiance voulue. Pas de dégradés violets ni d'emojis décoratifs.
 - Le paiement est simulé : aucun vrai paiement mobile dans cette version.
+
+## Robustesse et accessibilité (à garder)
+- Navigation par l'adresse avec `useEcran` (`src/navigation.js`) : le bouton « retour » du téléphone revient à l'écran précédent ; à chaque écran, retour en haut et focus sur le `h1`.
+- `src/composants/EcranDeSecours.jsx` affiche une issue au lieu d'un écran blanc en cas d'erreur.
+- Accessibilité : tout ce qui se touche fait au moins 44 px (`min-h-11`) ; bords des éléments en `border-bord` ; champs en 16 px ; un choix impossible utilise la classe `indisponible` (jamais de transparence) ; erreurs avec `role="alert"`, confirmations avec `role="status"` ; boutons de choix avec `aria-pressed`.
+- Avant d'écrire des données qui ont pu changer entre-temps (après une attente, un autre onglet), relire le stockage.

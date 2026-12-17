@@ -6,7 +6,7 @@ L'IA écrit le code, vous vérifiez. Déroulez chaque scénario sur le télépho
 
 ## Le résumé du jour
 
-- [ ] **1.** Agenda, premier jour. → Le résumé indique 4 rendez-vous, 20 500 FCFA attendus et 3 000 FCFA d'acomptes.
+- [ ] **1.** Agenda, premier jour. → Le résumé indique 4 rendez-vous, 20 500 FCFA attendus et 3 000 FCFA d'acomptes (juste après la remise à zéro ; les jours suivants, les exemples se décalent).
 - [ ] **2.** Je refuse le rendez-vous de 17h30. → Le résumé passe à 3 rendez-vous et 19 000 FCFA attendus.
 - [ ] **3.** Le troisième jour. → Le résumé est à zéro et le motif de fermeture s'affiche.
 

@@ -29,3 +29,9 @@ L'IA écrit le code, vous vérifiez. Déroulez chaque scénario sur le télépho
 
 - [ ] **13.** Sur ordinateur (fenêtre large). → Les onglets sont en haut, l'accueil est en deux colonnes, les jours tiennent sur une ligne.
 - [ ] **14.** Sur téléphone. → Les onglets sont en bas ; aucun texte ne déborde ni ne se coupe en fin de ligne.
+
+## Après la revue
+- [ ] **15.** Étape 3 de la réservation, puis bouton « retour » du téléphone, deux fois. → Je reviens à l'étape 2, puis à l'étape 1 ; l'appli ne se ferme pas.
+- [ ] **16.** Je choisis un service tout en bas de la liste. → L'étape 2 s'affiche en haut de la page, titre visible.
+- [ ] **17.** Pendant que je remplis mes coordonnées, le créneau est pris ailleurs (autre onglet). → « Ce créneau n'est plus libre : choisissez-en un autre. » et retour à l'étape 2.
+- [ ] **18.** Au soleil, sur le téléphone. → Les bords des cases et des champs se voient ; les heures prises restent lisibles (barrées, sur fond gris).

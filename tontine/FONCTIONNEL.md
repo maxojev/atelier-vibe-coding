@@ -94,6 +94,18 @@ Apparaît le fichier de consignes `CLAUDE.md` (angle, règles, style).
 
 **Messages** :
 - **Rappel** (privé, vouvoyé) : nom, nom de la tontine, montant, tour et date, à qui revient la caisse, « si vous avez déjà payé, dites-le-moi et je corrige ».
-- **Point du tour** (groupe) : tontine, tour et date ; caisse et bénéficiaire, ou remise et date ; « Ont cotisé (N sur M) : … » ; « K cotisations attendues », **sans nom** ; prochain tour si la caisse est remise.
+- **Point du tour** (groupe) : tontine, tour et date ; caisse et bénéficiaire avec « Cotisations notées : N sur M » pendant le tour ; ou montant remis, date et « Les M membres ont cotisé » une fois remis, avec le prochain tour. **Aucun nom de membre**, pour ne rien laisser deviner.
 
 **Règles** : RG-T08, RG-T09.
+
+---
+
+## Ajouts après la revue du 17 décembre
+
+| Version | Ajout |
+| --- | --- |
+| POC, v3 et suivantes | Chaque cotisation garde son montant et chaque remise le montant remis : changer la cotisation ne réécrit plus le passé. Une caisse ne se remet qu'une fois, et seulement pour le tour en cours ; on ne note rien sur un tour remis |
+| v1 et suivantes | Lignes de carnet extensibles (noms jamais coupés), bords bien visibles, zones à toucher de 44 px, champs en 16 px, focus visible ; icône et manifeste |
+| v3 et suivantes | Retirer un membre le garde dans l'historique, « parti » (section « Ont quitté le groupe », bilan avec « (parti) ») ; ses cotisations des tours non remis ne comptent plus. Réglages : cotisation modifiable seulement au début d'un tour ; « Commencer ma propre tontine » (carnet vide) ; copie de sécurité (télécharger, restaurer) ; données abîmées mises de côté ; écran de secours ; bouton « retour » du téléphone ; alerte si une sauvegarde échoue |
+| v4 et suivantes | Pas de nouveau membre après la première remise (« un nouveau membre entrera au prochain cycle ») ; le bénéficiaire du tour en cours ne peut pas être retiré une fois des cotisations notées ; rythme et date de départ figés après la première remise ; dates avec l'année et montant remis dans l'onglet Ordre ; « Commencer un nouveau cycle » quand le cycle est terminé |
+| v5 | Le point du tour partagé au groupe ne nomme plus personne : « Cotisations notées : 6 sur 10 » pendant le tour, « Les 10 membres ont cotisé » au récapitulatif d'un tour remis |

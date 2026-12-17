@@ -84,3 +84,15 @@ Commun à toutes les étapes : appli pensée pour le téléphone (onglets en bas
 - le téléphone de la cliente est prérempli à l'écran « Vos coordonnées ».
 
 **Règles** : RG-C11, RG-C12.
+
+---
+
+## Ajouts après la revue du 17 décembre (toutes les étapes concernées)
+
+| Étape | Ajout |
+| --- | --- |
+| 0 et suivantes | Le bouton « retour » du téléphone revient à l'onglet précédent (adresse `#services`, `#rendez-vous`…) ; à chaque écran, retour en haut et titre annoncé ; écran de secours « Un problème est survenu » avec « Recharger » ; bords bien visibles, zones à toucher de 44 px, champs en 16 px, focus visible ; icône et manifeste pour « Ajouter à l'écran d'accueil » |
+| 1 et suivantes | Chaque étape de la réservation a son adresse (`#rendez-vous/2`) : « retour » revient à l'étape précédente ; le créneau est revérifié à l'envoi (« Ce créneau n'est plus libre… ») ; jours et heures annoncés aux lecteurs d'écran (« samedi 19 décembre, fermé », « 10h00, déjà pris ») ; page restée ouverte après minuit sans plantage |
+| 2 et suivantes | Rendez-vous annulés lisibles (fond gris, sans transparence) |
+| 3 et suivantes | Le message au salon dit « J'ai demandé un rendez-vous » ; le choix de l'opérateur est bloqué pendant le paiement simulé ; la fin du paiement n'écrase plus une autre modification |
+| 4 | « Remettre les données d'exemple » garde aussi le téléphone de la cliente |
