@@ -10,7 +10,7 @@ Application web de prise de rendez-vous pour un salon de coiffure, au Bénin ou 
 
 ## L'application
 - React + Vite + Tailwind CSS, en JavaScript. Lancement : `npm run coiffeur` depuis la racine du dépôt.
-- Pensée d'abord pour le téléphone (largeur maximale `max-w-md`).
+- Pensée d'abord pour le téléphone (onglets en bas), avec une mise en page pour ordinateur à partir de la largeur `md:` (en-tête en haut, colonnes). Vérifie toujours les deux tailles. Espacements par multiples de 8 px, zones à toucher d'au moins 44 px.
 - Montants en FCFA avec `formatFCFA` (`src/argent.js`), durées avec `formatDuree` (`src/temps.js`).
 - Données d'exemple dans `src/donnees.js`. Données saisies gardées dans le navigateur avec `lire` / `ecrire` (`src/stockage.js`) et la clé `CLE_STOCKAGE`.
 - Le style est volontairement sobre et sans couleur. Le groupe lui donne une identité visuelle qui correspond à son angle. Tout le style est dans `src/index.css` : couleurs et police dans `@theme`, formes des éléments (`carte`, `bouton`, `bouton-principal`, `champ`, `choix`, `statut`) dans `@layer components`. Utilise ces classes plutôt que de répéter des styles dans les pages. Ne choisis pas un style à sa place : demande-lui sa cible et l'ambiance voulue. Pas de dégradés violets ni d'emojis décoratifs.

@@ -57,3 +57,32 @@ export function creneauxLibres(date, duree, rendezVous, maintenant = new Date())
     return pris.every((r) => debut + duree <= enMinutes(r.heure) || debut >= enMinutes(r.heure) + r.duree)
   })
 }
+
+// Pour les petites cases de jour : { jour: 'mar.', numero: 5, mois: 'janv.' }
+const JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.']
+const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+
+export function partiesJour(cle) {
+  const date = depuisCle(cle)
+  return { jour: JOURS_COURTS[date.getDay()], numero: date.getDate(), mois: MOIS_COURTS[date.getMonth()] }
+}
+
+// Tout ce qu'il faut savoir sur un jour pour un service donné.
+export function etatDuJour(date, duree, rendezVous, fermetures = [], maintenant = new Date()) {
+  const fermeture = fermetures.find((f) => f.date === date)
+  if (fermeture) return { ferme: true, motif: fermeture.motif, tous: [], libres: [] }
+  return {
+    ferme: false,
+    motif: null,
+    tous: creneauxDuJour(duree),
+    libres: creneauxLibres(date, duree, rendezVous, maintenant),
+  }
+}
+
+export function premierCreneauLibre(jours, duree, rendezVous, fermetures = [], maintenant = new Date()) {
+  for (const date of jours) {
+    const { libres } = etatDuJour(date, duree, rendezVous, fermetures, maintenant)
+    if (libres.length > 0) return { date, heure: libres[0] }
+  }
+  return null
+}

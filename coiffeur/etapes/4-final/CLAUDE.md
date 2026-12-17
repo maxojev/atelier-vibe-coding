@@ -10,10 +10,10 @@ Application web de prise de rendez-vous pour un salon de coiffure, au Bénin ou 
 
 ## L'application
 - React + Vite + Tailwind CSS, en JavaScript. Lancement : `npm run coiffeur` depuis la racine du dépôt.
-- Pensée d'abord pour le téléphone (largeur maximale `max-w-md`).
+- Pensée d'abord pour le téléphone (onglets en bas), avec une mise en page pour ordinateur à partir de la largeur `md:` (en-tête en haut, colonnes). Vérifie toujours les deux tailles. Espacements par multiples de 8 px, zones à toucher d'au moins 44 px.
 - Montants en FCFA avec `formatFCFA` (`src/argent.js`), durées avec `formatDuree` (`src/temps.js`).
 - Données d'exemple dans `src/donnees.js`. Données saisies gardées dans le navigateur avec `lire` / `ecrire` (`src/stockage.js`) et la clé `CLE_STOCKAGE`.
-- Rendez-vous : jours et créneaux dans `src/creneaux.js`, création et vérification dans `src/rendezvous.js`, page `src/pages/RendezVous.jsx`. Lecture et écriture avec `lireRendezVous` / `ecrireRendezVous` (`src/stockage.js`).
+- Rendez-vous en 3 écrans (service, créneau, coordonnées). Disponibilités : `etatDuJour` et `premierCreneauLibre` (`src/creneaux.js`), jours de fermeture et rendez-vous déjà pris simulés dans `src/donnees.js` (`exemplesFermetures`, `exemplesRendezVous`), affichage dans `src/composants/ChoixCreneau.jsx`. Jours et créneaux dans `src/creneaux.js`, création et vérification dans `src/rendezvous.js`, page `src/pages/RendezVous.jsx`. Lecture et écriture avec `lireRendezVous` / `ecrireRendezVous` (`src/stockage.js`).
 - Agenda du salon : `src/pages/Agenda.jsx`. Règle de réservation : la cliente demande (`en attente`), le salon valide (`validé`, acompte à payer), la cliente paie l'acompte (`réservé`). Le salon peut refuser (`annulé`). Libellés avec `libelleStatut`. Le salon a un seul poste : deux rendez-vous ne peuvent pas se chevaucher (`creneauxLibres`).
 - « Mes prochains rendez-vous » : le téléphone du client est retenu sur l'appareil (`lireMonTelephone`), composant `src/composants/MesRendezVous.jsx`. Résumé du jour dans l'agenda (`resumeDuJour`), bouton pour remettre les exemples (`reinitialiser`).
 - Dans ce MVP, les données restent sur l'appareil : la cliente et le salon utilisent le même téléphone (onglets Rendez-vous et Agenda). L'agenda n'est pas protégé. Un vrai salon aurait besoin d'un serveur et d'une connexion du salon : c'est la version 2.

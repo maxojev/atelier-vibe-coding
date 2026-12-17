@@ -1,15 +1,17 @@
+// Prise de rendez-vous en 3 écrans : le service, le jour et l'heure, les coordonnées.
 import { useState } from 'react'
-import { services } from '../donnees.js'
+import { services, exemplesFermetures } from '../donnees.js'
 import { formatFCFA } from '../argent.js'
 import { formatDuree } from '../temps.js'
-import { joursOuverts, creneauxLibres, formatJour } from '../creneaux.js'
+import { joursOuverts, formatJour, premierCreneauLibre } from '../creneaux.js'
 import { verifierCoordonnees, creerRendezVous } from '../rendezvous.js'
 import { lireRendezVous, ecrireRendezVous } from '../stockage.js'
+import ChoixCreneau from '../composants/ChoixCreneau.jsx'
 
-const choix = (actif) =>
-  `choix px-3 py-2.5 ${actif ? 'choix-actif' : ''}`
+const TITRES = { 1: 'Choisissez un service', 2: 'Choisissez un créneau', 3: 'Vos coordonnées' }
 
 export default function RendezVous() {
+  const [etape, setEtape] = useState(1)
   const [serviceId, setServiceId] = useState(null)
   const [date, setDate] = useState(null)
   const [heure, setHeure] = useState(null)
@@ -19,20 +21,31 @@ export default function RendezVous() {
   const [confirme, setConfirme] = useState(null)
 
   const service = services.find((s) => s.id === serviceId)
-  const libres = service && date ? creneauxLibres(date, service.duree, lireRendezVous()) : []
+  const jours = joursOuverts(new Date(), 6)
+  const fermetures = exemplesFermetures()
+  const rendezVous = lireRendezVous()
+  const premier = service && premierCreneauLibre(jours, service.duree, rendezVous, fermetures)
+
+  function choisirService(id) {
+    const choisi = services.find((s) => s.id === id)
+    const libre = premierCreneauLibre(jours, choisi.duree, rendezVous, fermetures)
+    setServiceId(id)
+    setDate(libre?.date ?? jours[0])
+    setHeure(null)
+    setEtape(2)
+  }
 
   function confirmer() {
     const probleme = verifierCoordonnees(nom, telephone)
     if (probleme) return setErreur(probleme)
-
     const rdv = creerRendezVous({ service, date, heure, nom, telephone })
     ecrireRendezVous([...lireRendezVous(), rdv])
     setConfirme(rdv)
   }
 
   function recommencer() {
+    setEtape(1)
     setServiceId(null)
-    setDate(null)
     setHeure(null)
     setErreur(null)
     setConfirme(null)
@@ -40,95 +53,139 @@ export default function RendezVous() {
 
   if (confirme) {
     return (
-      <section>
-        <h1 className="text-2xl font-bold">Rendez-vous enregistré</h1>
-        <div className="mt-5 carte p-4">
-          <p className="font-semibold">{service.nom}</p>
-          <p>
-            Le {formatJour(confirme.date)} à {confirme.heure.replace(':', 'h')}
-          </p>
-          <p className="text-discret">
-            {formatDuree(confirme.duree)} · {formatFCFA(confirme.prix)}
-          </p>
-          <p className="mt-3 text-sm">Au nom de {confirme.nom}, {confirme.telephone}</p>
+      <section className="mx-auto max-w-xl">
+        <h1 className="text-3xl font-bold">Demande envoyée</h1>
+        <p className="mt-3 text-discret">
+          Le salon va confirmer votre rendez-vous.
+        </p>
+        <Recapitulatif service={service} date={confirme.date} heure={confirme.heure} />
+        <div className="mt-8 flex flex-col gap-3">
+          <button onClick={recommencer} className="py-3 text-sm text-discret underline">
+            Prendre un autre rendez-vous
+          </button>
         </div>
-        <button onClick={recommencer} className="mt-5 w-full bouton py-3">
-          Prendre un autre rendez-vous
-        </button>
       </section>
     )
   }
 
   return (
-    <section className="flex flex-col gap-7">
-      <h1 className="text-2xl font-bold">Prendre rendez-vous</h1>
-
+    <section className="mx-auto max-w-xl">
       <div>
-        <h2 className="mb-2 font-semibold">1. Le service</h2>
-        <div className="flex flex-col gap-2">
-          {services.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => { setServiceId(s.id); setHeure(null) }}
-              className={`${choix(s.id === serviceId)} flex justify-between text-left`}
-            >
-              <span>{s.nom}</span>
-              <span>{formatFCFA(s.prix)}</span>
+        <div className="flex items-center justify-between text-sm text-discret">
+          {etape > 1 ? (
+            <button onClick={() => setEtape(etape - 1)} className="-ml-2 px-2 py-2">
+              ← Retour
             </button>
-          ))}
+          ) : (
+            <span />
+          )}
+          <span>Étape {etape} sur 3</span>
         </div>
+        <div className="mt-2 h-1 rounded-full bg-trait">
+          <div className="h-1 rounded-full bg-encre transition-all" style={{ width: `${(etape / 3) * 100}%` }} />
+        </div>
+        <h1 className="mt-6 text-3xl font-bold">{TITRES[etape]}</h1>
       </div>
 
-      {service && (
-        <div>
-          <h2 className="mb-2 font-semibold">2. Le jour</h2>
-          <div className="grid grid-cols-3 gap-2 text-sm">
-            {joursOuverts().map((jour) => (
-              <button key={jour} onClick={() => { setDate(jour); setHeure(null) }} className={choix(jour === date)}>
-                {formatJour(jour)}
+      {etape === 1 && (
+        <ul className="mt-6 flex flex-col gap-3">
+          {services.map((s) => (
+            <li key={s.id}>
+              <button onClick={() => choisirService(s.id)} className="choix flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
+                <span>
+                  <span className="block font-medium">{s.nom}</span>
+                  <span className="text-sm text-discret">{formatDuree(s.duree)}</span>
+                </span>
+                <span className="font-semibold whitespace-nowrap">{formatFCFA(s.prix)}</span>
               </button>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       )}
 
-      {service && date && (
-        <div>
-          <h2 className="mb-2 font-semibold">3. L'heure</h2>
-          {libres.length === 0 && <p className="text-discret">Plus de créneau libre ce jour-là. Choisissez un autre jour.</p>}
-          <div className="grid grid-cols-4 gap-2">
-            {libres.map((h) => (
-              <button key={h} onClick={() => setHeure(h)} className={choix(h === heure)}>
-                {h.replace(':', 'h')}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {service && date && heure && (
-        <div>
-          <h2 className="mb-2 font-semibold">4. Vos coordonnées</h2>
-          <label className="block text-sm">
-            Nom
-            <input value={nom} onChange={(e) => setNom(e.target.value)} className="mt-1 w-full champ" />
-          </label>
-          <label className="mt-3 block text-sm">
-            Téléphone
-            <input
-              value={telephone}
-              onChange={(e) => setTelephone(e.target.value)}
-              inputMode="tel"
-              placeholder="01 97 00 00 00"
-              className="mt-1 w-full champ"
+      {etape === 2 && service && (
+        <div className="mt-6">
+          <p className="text-discret">
+            {service.nom} · {formatDuree(service.duree)}
+          </p>
+          {premier && !heure && (
+            <button
+              onClick={() => {
+                setDate(premier.date)
+                setHeure(premier.heure)
+              }}
+              className="carte mt-4 flex w-full items-center justify-between gap-4 p-4 text-left"
+            >
+              <span className="text-sm">
+                Premier créneau libre
+                <span className="block font-semibold first-letter:uppercase">
+                  {formatJour(premier.date)} à {premier.heure.replace(':', 'h')}
+                </span>
+              </span>
+              <span className="text-sm font-semibold">Choisir</span>
+            </button>
+          )}
+          <div className="mt-6">
+            <ChoixCreneau
+              jours={jours}
+              service={service}
+              rendezVous={rendezVous}
+              fermetures={fermetures}
+              date={date}
+              heure={heure}
+              onDate={(j) => {
+                setDate(j)
+                setHeure(null)
+              }}
+              onHeure={setHeure}
             />
-          </label>
-          {erreur && <p className="mt-3 font-semibold">{erreur}</p>}
-          <button onClick={confirmer} className="mt-5 w-full bouton-principal py-3">
-            Confirmer le rendez-vous
+          </div>
+          <button onClick={() => setEtape(3)} disabled={!heure} className="bouton-principal mt-8 w-full py-3.5">
+            Continuer
+          </button>
+        </div>
+      )}
+
+      {etape === 3 && service && (
+        <div className="mt-6">
+          <Recapitulatif service={service} date={date} heure={heure} />
+          <div className="mt-6 flex flex-col gap-4">
+            <label className="block text-sm font-medium">
+              Votre nom
+              <input value={nom} onChange={(e) => setNom(e.target.value)} autoComplete="name" className="champ mt-2 w-full" />
+            </label>
+            <label className="block text-sm font-medium">
+              Votre téléphone
+              <input
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="01 97 00 00 00"
+                className="champ mt-2 w-full"
+              />
+            </label>
+          </div>
+          {erreur && <p className="mt-4 text-sm font-semibold">{erreur}</p>}
+          <button onClick={confirmer} className="bouton-principal mt-8 w-full py-3.5">
+            Envoyer la demande
           </button>
         </div>
       )}
     </section>
+  )
+}
+
+function Recapitulatif({ service, date, heure }) {
+  return (
+    <div className="carte mt-6 p-5">
+      <p className="font-semibold">{service.nom}</p>
+      <p className="mt-1 first-letter:uppercase">
+        {formatJour(date)} à {heure.replace(':', 'h')}
+      </p>
+      <p className="mt-1 text-sm text-discret">
+        {formatDuree(service.duree)} · {formatFCFA(service.prix)}
+      </p>
+    </div>
   )
 }

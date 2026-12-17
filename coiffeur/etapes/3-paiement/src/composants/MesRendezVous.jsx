@@ -23,10 +23,10 @@ export default function MesRendezVous() {
 
   return (
     <div>
-      <h2 className="mb-2 font-semibold">Mes prochains rendez-vous</h2>
-      <ul className="flex flex-col gap-2">
+      <h2 className="mb-3 text-lg font-semibold">Mes prochains rendez-vous</h2>
+      <ul className="flex flex-col gap-3">
         {miens.map((rdv) => (
-          <li key={rdv.id} className="carte px-4 py-3">
+          <li key={rdv.id} className="carte p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-semibold">{services.find((s) => s.id === rdv.serviceId)?.nom}</p>
@@ -34,7 +34,7 @@ export default function MesRendezVous() {
                   {formatJour(rdv.date)} à {rdv.heure.replace(':', 'h')}
                 </p>
               </div>
-              <span className="statut whitespace-nowrap">{libelleStatut(rdv.statut)}</span>
+              <span className="statut inline-block whitespace-nowrap">{libelleStatut(rdv.statut)}</span>
             </div>
 
             {rdv.statut === 'validé' && (

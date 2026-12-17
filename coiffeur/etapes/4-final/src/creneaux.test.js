@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { versCle, joursOuverts, creneauxDuJour, creneauxLibres, formatJour } from './creneaux.js'
+import { versCle, joursOuverts, creneauxDuJour, creneauxLibres, formatJour, partiesJour, etatDuJour, premierCreneauLibre } from './creneaux.js'
 
 test('versCle donne la date locale AAAA-MM-JJ', () => {
   assert.equal(versCle(new Date(2027, 0, 5, 23, 30)), '2027-01-05')
@@ -41,4 +41,30 @@ test('creneauxLibres retire les créneaux qui chevauchent un rendez-vous', () =>
 test("creneauxLibres ne propose pas d'heure passée aujourd'hui", () => {
   const libres = creneauxLibres('2027-01-05', 30, [], new Date(2027, 0, 5, 12, 10))
   assert.equal(libres[0], '12:30')
+})
+
+test('partiesJour découpe une date pour un affichage compact', () => {
+  assert.deepEqual(partiesJour('2027-01-05'), { jour: 'mar.', numero: 5, mois: 'janv.' })
+})
+
+test('etatDuJour : jour fermé, heures prises et heures libres', () => {
+  const fermetures = [{ date: '2027-01-06', motif: 'Fermeture exceptionnelle' }]
+  const pris = [{ date: '2027-01-05', heure: '10:00', duree: 60, statut: 'réservé' }]
+  const veille = new Date(2027, 0, 4)
+
+  const ferme = etatDuJour('2027-01-06', 60, pris, fermetures, veille)
+  assert.equal(ferme.ferme, true)
+  assert.equal(ferme.motif, 'Fermeture exceptionnelle')
+  assert.equal(ferme.libres.length, 0)
+
+  const ouvert = etatDuJour('2027-01-05', 60, pris, fermetures, veille)
+  assert.equal(ouvert.ferme, false)
+  assert.ok(ouvert.tous.includes('10:00'))
+  assert.ok(!ouvert.libres.includes('10:00'))
+})
+
+test('premierCreneauLibre saute les jours fermés', () => {
+  const fermetures = [{ date: '2027-01-05', motif: 'Fermé' }]
+  const premier = premierCreneauLibre(['2027-01-05', '2027-01-06'], 60, [], fermetures, new Date(2027, 0, 4))
+  assert.deepEqual(premier, { date: '2027-01-06', heure: '08:00' })
 })
