@@ -30,7 +30,7 @@ export default function App() {
             <li key={onglet.id} className="flex-1">
               <button
                 onClick={() => setPage(onglet.id)}
-                className={`w-full py-4 text-sm ${
+                className={`w-full py-4 text-sm whitespace-nowrap ${
                   page === onglet.id ? 'font-bold underline underline-offset-4' : 'text-discret'
                 }`}
               >
