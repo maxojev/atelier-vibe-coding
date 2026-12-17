@@ -14,6 +14,8 @@
   "scripts": {
     "coiffeur": "npm run dev -w coiffeur-atelier -- --host",
     "etape": "node scripts/etape.mjs",
+    "demo": "node scripts/demo.mjs",
+    "poc": "npm run poc -w tontine-poc",
     "secours": "node scripts/secours.mjs",
     "propager": "node scripts/propager.mjs",
     "test": "node --test"

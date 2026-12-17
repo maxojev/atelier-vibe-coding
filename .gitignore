@@ -2,3 +2,4 @@ node_modules/
 dist/
 coiffeur/sauvegardes/
 .DS_Store
+tontine/demo/dist/

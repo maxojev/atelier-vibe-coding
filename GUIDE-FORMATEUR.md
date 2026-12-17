@@ -23,12 +23,15 @@ npm run etape -- 4
 | `npm run secours -- N` | Remettre l'atelier à l'étape N (le travail en cours est sauvegardé) |
 | `npm run propager -- N` | Reporter dans les étapes suivantes ce qui a changé dans l'étape N |
 | `npm test` | Tests automatiques de la logique, toutes étapes confondues |
+| `npm run demo` | Menu des versions de la Tontine, sans Internet (port 5180) |
+| `npm run poc` | Le POC de la Tontine : le calcul seul, dans le terminal |
 
 **Sans taper de commandes.** Ouvrez la racine du dépôt dans l'onglet **Code** de l'application Claude. Le fichier `.claude/launch.json` déclare une prévisualisation par étape (`etape-0` à `etape-4`, `atelier`) : démarrez-les depuis le menu **Dev servers** du panneau Navigateur, ou avec ces raccourcis :
 
 | Raccourci | Ce que fait Claude |
 | --- | --- |
-| `/demo 3` | Lance l'étape 3 dans le panneau Navigateur et rappelle ce qu'elle ajoute |
+| `/demo tontine` | Lance le menu des versions de la Tontine et rappelle le déroulé |
+| `/demo 3` | Lance l'étape 3 du Coiffeur et rappelle ce qu'elle ajoute |
 | `/verifier` | Tests, compilation de chaque étape, atelier revenu au squelette, état Git |
 | `/propager 1` | Reporte la modification de l'étape 1 dans les suivantes et résout les conflits |
 
@@ -51,6 +54,10 @@ Ce qui diffère **volontairement** d'une étape à l'autre, et ne doit jamais ê
 - les statuts : `confirmé` aux étapes 1–2, `validé` / `réservé` aux étapes 3–4 ;
 - les onglets de `App.jsx` (pas d'Agenda avant l'étape 2) ;
 - la fiche `TESTS.md` et le fichier `CLAUDE.md`, propres à chaque étape.
+
+## La Tontine
+
+Voir [tontine/README.md](tontine/README.md) pour le déroulé. Les versions `tontine/v0-…` à `v5-…` suivent la même règle d'or que le Coiffeur. Pour propager une modification d'une version de la Tontine aux suivantes, l'outil `npm run propager` ne couvre pour l'instant que le Coiffeur : demandez à Claude de faire la même fusion à trois versions sur les dossiers `tontine/`.
 
 ## 3. La règle d'or
 

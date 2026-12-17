@@ -90,6 +90,16 @@
       "port": 5173,
       "autoPort": true,
       "cwd": "coiffeur/atelier"
+    },
+    {
+      "name": "demo-tontine",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "demo"
+      ],
+      "port": 5180,
+      "autoPort": false
     }
   ]
 }

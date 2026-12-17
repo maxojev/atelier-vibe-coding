@@ -3,7 +3,7 @@
 Le dépôt de la formation. Il contient les applications sur lesquelles on travaille pendant la journée.
 
 - **Rendez-vous coiffeur** (`coiffeur/`) : le projet que chaque groupe construit avec Claude Code.
-- **Tontine** (`tontine/`) : l'exemple présenté par le formateur, de l'idée jusqu'au projet. *(en préparation)*
+- **Tontine** (`tontine/`) : l'exemple présenté par le formateur, de l'idée au MVP (voir [tontine/README.md](tontine/README.md)).
 
 Pour installer, suivez [INSTALLATION.md](INSTALLATION.md). Formateurs : voir [GUIDE-FORMATEUR.md](GUIDE-FORMATEUR.md).
 
