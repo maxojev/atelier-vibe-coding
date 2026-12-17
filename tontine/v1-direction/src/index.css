@@ -27,15 +27,13 @@
 }
 
 @layer components {
-  /* Une page du carnet : lignes horizontales et marge rouge à gauche */
+  /* Une page du carnet : la marge rouge à gauche ; chaque ligne porte son propre trait bleu */
   .page-carnet {
     @apply relative overflow-hidden rounded-sm bg-page pb-3 shadow-sm;
-    background-image:
-      linear-gradient(to right, transparent 2.75rem, var(--color-marge) 2.75rem, var(--color-marge) calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
-      repeating-linear-gradient(to bottom, transparent 0, transparent calc(3rem - 1px), var(--color-ligne) calc(3rem - 1px), var(--color-ligne) 3rem);
+    background-image: linear-gradient(to right, transparent 2.75rem, var(--color-marge) 2.75rem, var(--color-marge) calc(2.75rem + 1px), transparent calc(2.75rem + 1px));
   }
   .ligne-carnet {
-    @apply relative flex h-12 items-end gap-3 pr-4 pb-2.5 pl-14;
+    @apply relative flex h-12 items-end gap-3 border-b border-ligne pr-4 pb-2.5 pl-14;
   }
   .chiffre {
     font-variant-numeric: tabular-nums;
