@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 
 export function useEcran(ecrans, defaut) {
   const lireEcran = () => {
-    const nom = window.location.hash.slice(1)
+    // « #rendez-vous/2 » : l'écran est « rendez-vous », la suite appartient à l'écran (son étape).
+    const nom = window.location.hash.slice(1).split('/')[0]
     return ecrans.includes(nom) ? nom : defaut
   }
   const [ecran, setEcran] = useState(lireEcran)
