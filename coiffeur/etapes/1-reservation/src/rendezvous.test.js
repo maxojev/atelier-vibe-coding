@@ -1,0 +1,20 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { verifierCoordonnees, creerRendezVous } from './rendezvous.js'
+
+test('verifierCoordonnees demande un nom et un numéro valable', () => {
+  assert.equal(verifierCoordonnees('', '0197000000'), 'Indiquez votre nom.')
+  assert.equal(verifierCoordonnees('Afi', '12 34'), 'Le numéro de téléphone semble incomplet.')
+  assert.equal(verifierCoordonnees('Afi', '+229 01 97 00 00 00'), null)
+})
+
+test('creerRendezVous garde le service, la durée et le prix', () => {
+  const service = { id: 'defrisage', nom: 'Défrisage', duree: 60, prix: 3500 }
+  const rdv = creerRendezVous({ service, date: '2027-01-05', heure: '10:00', nom: ' Afi ', telephone: '0197000000' })
+  assert.equal(rdv.serviceId, 'defrisage')
+  assert.equal(rdv.duree, 60)
+  assert.equal(rdv.prix, 3500)
+  assert.equal(rdv.nom, 'Afi')
+  assert.equal(rdv.statut, 'en attente')
+  assert.ok(rdv.id)
+})
