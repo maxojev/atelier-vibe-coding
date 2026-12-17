@@ -1,0 +1,66 @@
+// L'agenda du salon : les rendez-vous d'un jour, à confirmer ou annuler.
+import { useState } from 'react'
+import { services } from '../donnees.js'
+import { formatFCFA } from '../argent.js'
+import { joursOuverts, formatJour } from '../creneaux.js'
+import { rendezVousDuJour, changerStatut } from '../rendezvous.js'
+import { lireRendezVous, ecrireRendezVous } from '../stockage.js'
+
+export default function Agenda() {
+  const jours = joursOuverts()
+  const [date, setDate] = useState(jours[0])
+  const [rendezVous, setRendezVous] = useState(lireRendezVous)
+
+  function changer(id, statut) {
+    const nouvelle = changerStatut(rendezVous, id, statut)
+    setRendezVous(nouvelle)
+    ecrireRendezVous(nouvelle)
+  }
+
+  const duJour = rendezVousDuJour(rendezVous, date)
+
+  return (
+    <section>
+      <h1 className="text-2xl font-bold">Agenda du salon</h1>
+
+      <select value={date} onChange={(e) => setDate(e.target.value)} className="mt-4 w-full border-2 border-encre px-3 py-2">
+        {jours.map((jour) => (
+          <option key={jour} value={jour}>
+            {formatJour(jour)}
+          </option>
+        ))}
+      </select>
+
+      {duJour.length === 0 && <p className="mt-5 text-discret">Aucun rendez-vous ce jour-là.</p>}
+
+      <ul className="mt-5 flex flex-col gap-3">
+        {duJour.map((rdv) => {
+          const service = services.find((s) => s.id === rdv.serviceId)
+          const annule = rdv.statut === 'annulé'
+          return (
+            <li key={rdv.id} className={`border-2 border-encre p-4 ${annule ? 'opacity-50' : ''}`}>
+              <div className="flex justify-between font-semibold">
+                <span>{rdv.heure.replace(':', 'h')}</span>
+                <span className="text-sm uppercase">{rdv.statut}</span>
+              </div>
+              <p className="mt-1">{service?.nom} · {formatFCFA(rdv.prix)}</p>
+              <p className="text-sm text-discret">
+                {rdv.nom} · <a href={`tel:${rdv.telephone.replace(/\s/g, '')}`} className="underline">{rdv.telephone}</a>
+              </p>
+              {rdv.statut === 'en attente' && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <button onClick={() => changer(rdv.id, 'confirmé')} className="border-2 border-encre bg-encre py-2 font-semibold text-white">
+                    Confirmer
+                  </button>
+                  <button onClick={() => changer(rdv.id, 'annulé')} className="border-2 border-encre py-2 font-semibold">
+                    Annuler
+                  </button>
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
