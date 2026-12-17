@@ -4,7 +4,7 @@
 **Durée :** environ 45 minutes, dont une partie de téléchargement. Faites-le **avec une bonne connexion**, au moins quelques jours avant la formation.
 **À la fin :** l'application Coiffeur s'ouvre sur votre ordinateur et sur votre téléphone, et Claude Code peut la modifier.
 
-Si une étape bloque, notez le message d'erreur exact (une photo de l'écran suffit) et envoyez-le à : [À COMPLÉTER : contact du formateur].
+Si une étape bloque, notez le message d'erreur exact (une photo de l'écran suffit) et envoyez-le à : maxojev@yahoo.fr.
 
 ---
 
@@ -44,7 +44,7 @@ Dans le même terminal, tapez une ligne à la fois :
 
 ```
 cd Documents
-git clone [À COMPLÉTER : adresse du dépôt] atelier-vibe-coding
+git clone https://github.com/maxojev/atelier-vibe-coding.git
 cd atelier-vibe-coding
 npm install
 ```
@@ -74,10 +74,12 @@ Le terminal affiche deux adresses :
 
 Pour arrêter l'application : revenez dans le terminal et appuyez sur **Ctrl + C**.
 
+> **Comment le téléphone voit l'application sans Internet ?** L'ordinateur sert l'application sur le réseau Wi-Fi, comme un petit serveur. Le téléphone la demande directement à l'ordinateur, par l'adresse Network : rien ne passe par Internet. Il faut seulement que les deux appareils soient sur le **même réseau**. Le partage de connexion d'un téléphone suffit, même sans forfait de données : l'ordinateur et les autres téléphones s'y connectent. En dernier recours, le navigateur de l'ordinateur peut imiter un écran de téléphone (touche **F12**, puis l'icône téléphone).
+
 ## Étape 6 : installer l'application Claude et tester Claude Code
 
 1. Téléchargez l'application Claude pour ordinateur sur [claude.com/download](https://claude.com/download) et installez-la.
-2. Connectez-vous avec le compte fourni par les organisateurs : [À COMPLÉTER : comment le compte est remis].
+2. Connectez-vous avec les identifiants du compte de votre groupe, envoyés avec cette procédure.
 3. Cliquez sur l'onglet **Code**, puis choisissez le dossier `Documents/atelier-vibe-coding/coiffeur/atelier`.
 4. Écrivez cette demande, puis envoyez-la :
 
@@ -115,5 +117,5 @@ Si toutes les cases sont cochées, vous êtes prêt. Le jour J, apportez l'ordin
 | Windows, PowerShell : `npm.ps1 ne peut pas être chargé…` | Utilisez l'**Invite de commandes** (`cmd`) au lieu de PowerShell. |
 | `npm install` s'arrête avec `ETIMEDOUT` ou `network` | La connexion a coupé. Relancez `npm install` : il reprend là où il s'est arrêté. |
 | `Port 5173 is in use` | L'application tourne déjà dans un autre terminal. Fermez-le ou utilisez l'adresse qu'il affiche. |
-| Le téléphone n'ouvre pas l'adresse Network | Vérifiez que le téléphone et l'ordinateur sont sur le même Wi-Fi. Certains Wi-Fi publics bloquent ces connexions : essayez le partage de connexion du téléphone. |
+| Le téléphone n'ouvre pas l'adresse Network | Vérifiez que le téléphone et l'ordinateur sont sur le même Wi-Fi. Beaucoup de Wi-Fi publics (hôtels, salles de conférence) empêchent les appareils de se voir entre eux : utilisez le partage de connexion d'un téléphone et connectez-y l'ordinateur. |
 | L'onglet Code n'apparaît pas dans l'application Claude | Vérifiez que vous êtes connecté avec le compte fourni, et que l'application est à jour. |
