@@ -21,3 +21,11 @@ Pour installer, suivez [INSTALLATION.md](INSTALLATION.md).
 
 - Pendant l'atelier, on modifie **uniquement** le dossier `coiffeur/atelier/`. C'est ce dossier qu'on ouvre dans l'onglet **Code** de l'application Claude.
 - `coiffeur/etapes/` contient les étapes de secours. On ne les modifie pas.
+
+| Étape | Ce que l'application sait faire |
+| --- | --- |
+| 0 · squelette | Accueil du salon, services et prix. La page Rendez-vous est à construire. |
+| 1 · réservation | Le client choisit un service, un jour, une heure, et laisse son nom et son téléphone. |
+| 2 · agenda | Le salon voit ses rendez-vous du jour, les confirme ou les annule. Les créneaux pris ne sont plus proposés. |
+| 3 · paiement | Acompte par MTN MoMo ou Moov Money (simulé), messages WhatsApp au salon et au client. |
+| 4 · final | « Mes prochains rendez-vous » côté client, résumé du jour côté salon. |
