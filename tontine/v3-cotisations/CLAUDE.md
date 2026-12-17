@@ -18,3 +18,8 @@ Application web qui sert de carnet à la trésorière d'une tontine tournante, a
 - React + Vite + Tailwind CSS, en JavaScript. Pensée pour un téléphone Android d'entrée de gamme ; mise en page élargie à partir de `md:`.
 - Montants en FCFA avec `formatFCFA` (`src/argent.js`), dates avec `src/dates.js`.
 - **Direction visuelle : le carnet de la trésorière.** Papier ligné, marge rouge, encre bleue, tampon rouge. Tout est dans `src/index.css` : couleurs dans `@theme`, éléments dans `@layer components` (`page-carnet` et `ligne-carnet` pour les listes, `feuille` pour les formulaires, `bouton-encre`, `bouton-trait`, `champ`, `tampon`, `chiffre`). Utilise ces classes. Pas de dégradés, pas d'emojis, pas d'ombres colorées.
+
+## Les fichiers
+- Données d'exemple et `MENTION` : `src/donnees.js`. Sauvegarde sur le téléphone : `src/stockage.js` (`lireTontine`, `ecrireTontine`, `reinitialiser`).
+- Membres et règles : `src/membres.js` ; téléphones avec indicatif pays : `src/telephone.js` et `src/composants/ChampTelephone.jsx`.
+- Calcul des tours et de la caisse (issu du POC, testé) : `src/calcul.js`. Toute modification passe par `enregistrer` dans `App.jsx`, qui appelle `synchroniser`. Changer une règle de calcul = changer d'abord ses tests.
