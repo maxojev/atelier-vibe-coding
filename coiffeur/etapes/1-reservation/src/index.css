@@ -8,10 +8,16 @@
   --color-encre: #141414;
   --color-discret: #6b6b68;
   --color-trait: #e3e3df;
+  /* Bord des éléments à toucher : assez foncé pour se voir au soleil (contraste d'au moins 3:1) */
+  --color-bord: #8a8a86;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
+  html {
+    /* La barre d'onglets fixe ne doit pas cacher l'élément qui a le focus */
+    scroll-padding-bottom: 6rem;
+  }
   body {
     background: var(--color-fond);
     color: var(--color-encre);
@@ -20,23 +26,43 @@
   h1 {
     letter-spacing: -0.02em;
   }
+  /* Focus bien visible au clavier, sur tout ce qui se touche */
+  :focus-visible {
+    outline: 2px solid var(--color-encre);
+    outline-offset: 2px;
+  }
+  /* Le titre reçoit le focus à chaque changement d'écran (lecteurs d'écran), sans cadre */
+  h1:focus {
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
 }
 
 @layer components {
   .carte {
     @apply rounded-2xl border border-trait bg-carte;
   }
+  /* Tout ce qui se touche fait au moins 44 px de haut */
   .bouton {
-    @apply rounded-xl border border-trait bg-carte font-semibold transition active:scale-[0.98];
+    @apply min-h-11 rounded-xl border border-bord bg-carte font-semibold transition active:scale-[0.98];
   }
   .bouton-principal {
-    @apply rounded-xl bg-encre font-semibold text-white transition active:scale-[0.98] disabled:opacity-60;
+    @apply min-h-11 rounded-xl bg-encre font-semibold text-white transition active:scale-[0.98] disabled:opacity-60;
   }
+  /* Champs en 16 px : sinon l'iPhone zoome à chaque saisie */
   .champ {
-    @apply rounded-xl border border-trait bg-carte px-3 py-2.5 outline-none focus:border-encre;
+    @apply min-h-11 rounded-xl border border-bord bg-carte px-3 py-2.5 text-base focus:border-encre;
   }
   .choix {
-    @apply rounded-xl border border-trait bg-carte transition active:scale-[0.98];
+    @apply min-h-11 rounded-xl border border-bord bg-carte transition active:scale-[0.98];
+  }
+  /* Un choix impossible (jour complet, heure prise) : sans transparence, pour rester lisible */
+  .indisponible {
+    @apply border-trait bg-fond text-discret;
   }
   .choix-actif {
     @apply border-encre bg-encre text-white;

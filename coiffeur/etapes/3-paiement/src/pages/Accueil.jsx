@@ -19,7 +19,7 @@ export default function Accueil({ allerA }) {
             Services et prix
           </button>
         </div>
-        <a href={`tel:${salon.telephone.replaceAll(' ', '')}`} className="mt-6 inline-block text-sm text-discret underline">
+        <a href={`tel:${salon.telephone.replaceAll(' ', '')}`} className="mt-4 inline-flex min-h-11 items-center text-sm text-discret underline">
           Appeler le salon : {salon.telephone}
         </a>
       </div>

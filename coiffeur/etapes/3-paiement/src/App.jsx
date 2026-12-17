@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEcran } from './navigation.js'
 import { salon } from './donnees.js'
 import Accueil from './pages/Accueil.jsx'
 import Services from './pages/Services.jsx'
@@ -14,7 +14,7 @@ const onglets = [
 ]
 
 export default function App() {
-  const [page, setPage] = useState('accueil')
+  const [page, setPage] = useEcran(onglets.map((o) => o.id), 'accueil')
 
   return (
     <div className="min-h-dvh">
@@ -24,12 +24,13 @@ export default function App() {
           <button onClick={() => setPage('accueil')} className="text-lg font-bold">
             {salon.nom}
           </button>
-          <nav className="flex gap-1">
+          <nav aria-label="Onglets" className="flex gap-1">
             {onglets.map((onglet) => (
               <button
                 key={onglet.id}
                 onClick={() => setPage(onglet.id)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                aria-current={page === onglet.id ? 'page' : undefined}
+                className={`min-h-11 rounded-full px-4 text-sm font-medium transition ${
                   page === onglet.id ? 'bg-encre text-white' : 'text-discret hover:text-encre'
                 }`}
               >
@@ -48,12 +49,13 @@ export default function App() {
       </main>
 
       {/* Téléphone : onglets en bas, sous le pouce */}
-      <nav className="fixed inset-x-0 bottom-0 border-t border-trait bg-carte/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav aria-label="Onglets" className="fixed inset-x-0 bottom-0 border-t border-trait bg-carte/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         <ul className="mx-auto flex max-w-md">
           {onglets.map((onglet) => (
             <li key={onglet.id} className="flex-1">
               <button
                 onClick={() => setPage(onglet.id)}
+                aria-current={page === onglet.id ? 'page' : undefined}
                 className={`w-full py-4 text-sm whitespace-nowrap ${
                   page === onglet.id ? 'font-semibold text-encre' : 'text-discret'
                 }`}
