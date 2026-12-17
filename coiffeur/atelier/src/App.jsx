@@ -20,14 +20,14 @@ export default function App() {
         {page === 'rendez-vous' && <RendezVous />}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 border-t border-trait bg-carte">
+      <nav className="fixed inset-x-0 bottom-0 border-t-2 border-encre bg-fond">
         <ul className="mx-auto flex max-w-md">
           {onglets.map((onglet) => (
             <li key={onglet.id} className="flex-1">
               <button
                 onClick={() => setPage(onglet.id)}
-                className={`w-full py-4 text-sm font-medium ${
-                  page === onglet.id ? 'text-accent' : 'text-discret'
+                className={`w-full py-4 text-sm ${
+                  page === onglet.id ? 'font-bold underline underline-offset-4' : 'text-discret'
                 }`}
               >
                 {onglet.libelle}

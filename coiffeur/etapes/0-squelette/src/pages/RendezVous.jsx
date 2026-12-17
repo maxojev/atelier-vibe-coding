@@ -2,10 +2,10 @@
 export default function RendezVous() {
   return (
     <section>
-      <h1 className="text-2xl font-semibold">Prendre rendez-vous</h1>
-      <div className="mt-5 rounded-xl border border-dashed border-trait bg-carte p-5 text-discret">
-        <p className="font-medium text-encre">Cette page est à construire.</p>
-        <p className="mt-2 text-sm">
+      <h1 className="text-2xl font-bold">Prendre rendez-vous</h1>
+      <div className="mt-5 border-2 border-dashed border-encre p-5">
+        <p className="font-semibold">Cette page est à construire.</p>
+        <p className="mt-2 text-sm text-discret">
           C'est ici que le client choisira son service, son jour et son créneau.
         </p>
       </div>
