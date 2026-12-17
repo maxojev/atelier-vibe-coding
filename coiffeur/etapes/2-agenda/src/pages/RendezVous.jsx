@@ -7,6 +7,7 @@ import { joursOuverts, formatJour, premierCreneauLibre } from '../creneaux.js'
 import { verifierCoordonnees, creerRendezVous } from '../rendezvous.js'
 import { lireRendezVous, ecrireRendezVous } from '../stockage.js'
 import ChoixCreneau from '../composants/ChoixCreneau.jsx'
+import ChampTelephone from '../composants/ChampTelephone.jsx'
 
 const TITRES = { 1: 'Choisissez un service', 2: 'Choisissez un créneau', 3: 'Vos coordonnées' }
 
@@ -154,17 +155,7 @@ export default function RendezVous() {
               Votre nom
               <input value={nom} onChange={(e) => setNom(e.target.value)} autoComplete="name" className="champ mt-2 w-full" />
             </label>
-            <label className="block text-sm font-medium">
-              Votre téléphone
-              <input
-                value={telephone}
-                onChange={(e) => setTelephone(e.target.value)}
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="01 97 00 00 00"
-                className="champ mt-2 w-full"
-              />
-            </label>
+            <ChampTelephone label="Votre téléphone" valeur={telephone} onChange={setTelephone} />
           </div>
           {erreur && <p className="mt-4 text-sm font-semibold">{erreur}</p>}
           <button onClick={confirmer} className="bouton-principal mt-8 w-full py-3.5">

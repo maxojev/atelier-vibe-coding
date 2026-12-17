@@ -9,6 +9,7 @@ import { lireRendezVous, ecrireRendezVous, lireMonTelephone, ecrireMonTelephone,
 import { lienWhatsApp } from '../whatsapp.js'
 import { messageAuSalon } from '../messages.js'
 import ChoixCreneau from '../composants/ChoixCreneau.jsx'
+import ChampTelephone from '../composants/ChampTelephone.jsx'
 import { NOTE_ORDINATEUR } from '../composants/ReglageWhatsApp.jsx'
 import MesRendezVous from '../composants/MesRendezVous.jsx'
 
@@ -170,17 +171,7 @@ export default function RendezVous() {
               Votre nom
               <input value={nom} onChange={(e) => setNom(e.target.value)} autoComplete="name" className="champ mt-2 w-full" />
             </label>
-            <label className="block text-sm font-medium">
-              Votre téléphone
-              <input
-                value={telephone}
-                onChange={(e) => setTelephone(e.target.value)}
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="01 97 00 00 00"
-                className="champ mt-2 w-full"
-              />
-            </label>
+            <ChampTelephone label="Votre téléphone (WhatsApp)" valeur={telephone} onChange={setTelephone} />
           </div>
           {erreur && <p className="mt-4 text-sm font-semibold">{erreur}</p>}
           <button onClick={confirmer} className="bouton-principal mt-8 w-full py-3.5">

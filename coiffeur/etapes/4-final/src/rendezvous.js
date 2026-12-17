@@ -1,13 +1,12 @@
 // Un rendez-vous : qui, quel service, quel jour, à quelle heure.
+import { verifierTelephone } from './telephone.js'
 
 // crypto.randomUUID n'existe pas quand l'appli est ouverte sur le téléphone en http : on fait plus simple.
 const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 
 export function verifierCoordonnees(nom, telephone) {
   if (!nom.trim()) return 'Indiquez votre nom.'
-  const chiffres = telephone.replace(/\D/g, '')
-  if (chiffres.length < 8) return 'Le numéro de téléphone semble incomplet.'
-  return null
+  return verifierTelephone(telephone)
 }
 
 export function creerRendezVous({ service, date, heure, nom, telephone }) {

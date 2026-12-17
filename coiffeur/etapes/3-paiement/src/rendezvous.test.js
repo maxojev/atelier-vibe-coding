@@ -4,7 +4,7 @@ import { verifierCoordonnees, creerRendezVous, rendezVousDuJour, changerStatut, 
 
 test('verifierCoordonnees demande un nom et un numéro valable', () => {
   assert.equal(verifierCoordonnees('', '0197000000'), 'Indiquez votre nom.')
-  assert.equal(verifierCoordonnees('Afi', '12 34'), 'Le numéro de téléphone semble incomplet.')
+  assert.equal(verifierCoordonnees('Afi', '+229 12 34'), 'Un numéro au Bénin compte 10 chiffres (ex. 01 97 12 34 56).')
   assert.equal(verifierCoordonnees('Afi', '+229 01 97 00 00 00'), null)
 })
 

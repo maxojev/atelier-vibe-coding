@@ -1,6 +1,8 @@
 // Réglage du numéro WhatsApp du salon, pour envoyer de vrais messages pendant la démo.
 import { useState } from 'react'
 import { lireNumeroSalon, ecrireNumeroSalon } from '../stockage.js'
+import { verifierTelephone } from '../telephone.js'
+import ChampTelephone from './ChampTelephone.jsx'
 
 export const NOTE_ORDINATEUR =
   "Sur ordinateur, WhatsApp Web doit être relié à votre téléphone. Le plus simple : faites ce test sur téléphone."
@@ -10,7 +12,8 @@ export default function ReglageWhatsApp() {
   const [message, setMessage] = useState(null)
 
   function enregistrer() {
-    if (numero.replace(/\D/g, '').length < 8) return setMessage('Le numéro semble incomplet.')
+    const probleme = verifierTelephone(numero)
+    if (probleme) return setMessage(probleme)
     ecrireNumeroSalon(numero.trim())
     setMessage('Numéro enregistré.')
   }
@@ -21,24 +24,22 @@ export default function ReglageWhatsApp() {
       <p className="mt-1 text-sm text-discret">
         Les messages « Prévenir le salon » arrivent sur ce numéro. Mettez un vrai numéro pour un test réel.
       </p>
-      <div className="mt-4 flex gap-2">
-        <input
-          value={numero}
-          onChange={(e) => {
-            setNumero(e.target.value)
+      <div className="mt-4">
+        <ChampTelephone
+          label="Numéro du salon"
+          valeur={numero}
+          onChange={(valeur) => {
+            setNumero(valeur)
             setMessage(null)
           }}
-          inputMode="tel"
-          aria-label="Numéro WhatsApp du salon"
-          className="champ min-w-0 flex-1"
         />
-        <button onClick={enregistrer} className="bouton-principal px-5 text-sm">
-          Enregistrer
-        </button>
       </div>
+      <button onClick={enregistrer} className="bouton-principal mt-3 w-full py-3 text-sm md:w-auto md:px-6">
+        Enregistrer
+      </button>
       {message && <p className="mt-2 text-sm">{message}</p>}
       <p className="mt-3 text-xs text-discret">
-        Avec l'indicatif (+229 Bénin, +228 Togo), ou sans : le Bénin est choisi par défaut. {NOTE_ORDINATEUR}
+        {NOTE_ORDINATEUR}
       </p>
     </div>
   )
