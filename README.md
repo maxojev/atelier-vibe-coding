@@ -1,0 +1,23 @@
+# Atelier vibe coding : de l'idée au MVP
+
+Le dépôt de la formation. Il contient les applications sur lesquelles on travaille pendant la journée.
+
+- **Rendez-vous coiffeur** (`coiffeur/`) : le projet que chaque groupe construit avec Claude Code.
+- **Tontine** (`tontine/`) : l'exemple présenté par le formateur, de l'idée jusqu'au projet. *(en préparation)*
+
+Pour installer, suivez [INSTALLATION.md](INSTALLATION.md).
+
+## Les commandes
+
+À taper dans un terminal ouvert dans le dossier du dépôt.
+
+| Commande | Ce qu'elle fait |
+| --- | --- |
+| `npm install` | Installe tout. Une seule fois, avant la formation, avec une bonne connexion. |
+| `npm run coiffeur` | Lance l'application Coiffeur. Elle s'ouvre sur l'ordinateur et sur un téléphone connecté au même Wi-Fi. |
+| `npm run secours -- 2` | Remet le projet Coiffeur à l'étape 2 (ou 0, 1, 3…). Votre travail en cours est sauvegardé dans `coiffeur/sauvegardes/`. |
+
+## Où travailler
+
+- Pendant l'atelier, on modifie **uniquement** le dossier `coiffeur/atelier/`. C'est ce dossier qu'on ouvre dans l'onglet **Code** de l'application Claude.
+- `coiffeur/etapes/` contient les étapes de secours. On ne les modifie pas.
