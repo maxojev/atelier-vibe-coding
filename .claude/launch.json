@@ -1,0 +1,95 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "etape-0",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "--port",
+        "5173"
+      ],
+      "port": 5173,
+      "autoPort": true,
+      "cwd": "coiffeur/etapes/0-squelette"
+    },
+    {
+      "name": "etape-1",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "--port",
+        "5173"
+      ],
+      "port": 5173,
+      "autoPort": true,
+      "cwd": "coiffeur/etapes/1-reservation"
+    },
+    {
+      "name": "etape-2",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "--port",
+        "5173"
+      ],
+      "port": 5173,
+      "autoPort": true,
+      "cwd": "coiffeur/etapes/2-agenda"
+    },
+    {
+      "name": "etape-3",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "--port",
+        "5173"
+      ],
+      "port": 5173,
+      "autoPort": true,
+      "cwd": "coiffeur/etapes/3-paiement"
+    },
+    {
+      "name": "etape-4",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "--port",
+        "5173"
+      ],
+      "port": 5173,
+      "autoPort": true,
+      "cwd": "coiffeur/etapes/4-final"
+    },
+    {
+      "name": "atelier",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "--port",
+        "5173"
+      ],
+      "port": 5173,
+      "autoPort": true,
+      "cwd": "coiffeur/atelier"
+    }
+  ]
+}

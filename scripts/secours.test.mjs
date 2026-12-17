@@ -19,6 +19,8 @@ function fauxDepot() {
   const atelier = path.join(racine, 'coiffeur', 'atelier')
   fs.mkdirSync(atelier, { recursive: true })
   fs.writeFileSync(path.join(atelier, 'travail.txt'), 'travail du groupe')
+  fs.mkdirSync(path.join(atelier, '.claude'))
+  fs.writeFileSync(path.join(atelier, '.claude', 'launch.json'), '{}')
   return racine
 }
 
@@ -48,4 +50,5 @@ test('cas normal : ancien atelier sauvegardé, nouvel atelier prêt', () => {
   assert.ok(!fs.existsSync(path.join(atelier, 'node_modules')))
   assert.equal(JSON.parse(fs.readFileSync(path.join(atelier, 'package.json'), 'utf8')).name, 'coiffeur-atelier')
   assert.match(fs.readFileSync(path.join(atelier, 'src', 'stockage.js'), 'utf8'), /'coiffeur-atelier'/)
+  assert.ok(fs.existsSync(path.join(atelier, '.claude', 'launch.json')), 'les réglages de Claude restent')
 })

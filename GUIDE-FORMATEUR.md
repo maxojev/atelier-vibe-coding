@@ -24,6 +24,16 @@ npm run etape -- 4
 | `npm run propager -- N` | Reporter dans les étapes suivantes ce qui a changé dans l'étape N |
 | `npm test` | Tests automatiques de la logique, toutes étapes confondues |
 
+**Sans taper de commandes.** Ouvrez la racine du dépôt dans l'onglet **Code** de l'application Claude. Le fichier `.claude/launch.json` déclare une prévisualisation par étape (`etape-0` à `etape-4`, `atelier`) : démarrez-les depuis le menu **Dev servers** du panneau Navigateur, ou avec ces raccourcis :
+
+| Raccourci | Ce que fait Claude |
+| --- | --- |
+| `/demo 3` | Lance l'étape 3 dans le panneau Navigateur et rappelle ce qu'elle ajoute |
+| `/verifier` | Tests, compilation de chaque étape, atelier revenu au squelette, état Git |
+| `/propager 1` | Reporte la modification de l'étape 1 dans les suivantes et résout les conflits |
+
+Les groupes, eux, ouvrent `coiffeur/atelier`, qui a ses propres raccourcis : `/lancer`, `/tester`, `/secours N`. Ils se trouvent dans `coiffeur/atelier/.claude/` et ne sont jamais effacés par `/secours`.
+
 ## 2. La carte du dépôt
 
 Chaque étape est une application complète. Chacune reprend la précédente et ajoute une fonction.
@@ -61,7 +71,7 @@ Ne modifiez jamais d'abord une étape avancée en espérant « redescendre » en
    - `copié` : nouveau fichier, ajouté aux étapes suivantes ;
    - `conflit` : l'étape suivante a modifié les mêmes lignes ; le fichier contient des blocs `<<<<<<<` à résoudre ;
    - `à supprimer ?` : fichier supprimé dans l'étape N, à retirer à la main si besoin.
-4. **Résoudre les conflits** : dans Claude Code, ouvert à la racine du dépôt, tapez `/propager N`. Claude résout chaque conflit en gardant **la modification de l'étape N et la logique propre à l'étape suivante**. Relisez ce qu'il propose.
+4. **Résoudre les conflits** : dans l'application Claude, onglet Code ouvert à la racine du dépôt, tapez `/propager N` (vous pouvez aussi lui confier l'étape 3 entière). Claude résout chaque conflit en gardant **la modification de l'étape N et la logique propre à l'étape suivante**. Relisez ce qu'il propose.
 5. **Vérifier** : `npm test`, puis `npm run etape -- K` pour chaque étape touchée, et sa fiche `TESTS.md`.
 6. **Enregistrer** : un seul commit pour la modification et sa propagation, par exemple « Réservation : nouveau titre, propagé aux étapes 2 à 4 ».
 

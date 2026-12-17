@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const IGNORES = ['node_modules', 'dist']
+// Jamais copiés ni effacés : les dépendances, les versions compilées, et les réglages de Claude de l'atelier.
+const IGNORES = ['node_modules', 'dist', '.claude']
 
 export function listerEtapes(racine) {
   const dossier = path.join(racine, 'coiffeur', 'etapes')

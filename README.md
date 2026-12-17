@@ -7,7 +7,17 @@ Le dépôt de la formation. Il contient les applications sur lesquelles on trava
 
 Pour installer, suivez [INSTALLATION.md](INSTALLATION.md). Formateurs : voir [GUIDE-FORMATEUR.md](GUIDE-FORMATEUR.md).
 
-## Les commandes
+## Dans l'application Claude
+
+Ouvrez le dossier `coiffeur/atelier` dans l'onglet **Code**, puis tapez :
+
+| Raccourci | Ce que fait Claude |
+| --- | --- |
+| `/lancer` | Démarre l'application et l'affiche dans le panneau Navigateur, avec l'adresse pour le téléphone |
+| `/tester` | Lance les tests puis vous fait dérouler la fiche `TESTS.md` |
+| `/secours 2` | Remet le projet à l'étape 2 (ou 0, 1, 3, 4) ; votre travail est sauvegardé |
+
+## Les commandes (plan B, au terminal)
 
 À taper dans un terminal ouvert dans le dossier du dépôt.
 

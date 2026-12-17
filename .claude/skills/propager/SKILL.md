@@ -1,5 +1,6 @@
 ---
-description: Propager la modification d'une étape du Coiffeur vers les étapes suivantes, en gardant la logique propre à chacune
+name: propager
+description: Propager la modification d'une étape du Coiffeur vers les étapes suivantes, en gardant la logique propre à chacune.
 argument-hint: numéro de l'étape modifiée (0 à 4)
 ---
 
