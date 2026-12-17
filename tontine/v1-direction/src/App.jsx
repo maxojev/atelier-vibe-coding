@@ -1,0 +1,42 @@
+import { useState } from 'react'
+import Accueil from './pages/Accueil.jsx'
+import Membres from './pages/Membres.jsx'
+
+const onglets = [
+  { id: 'accueil', libelle: 'Carnet' },
+  { id: 'membres', libelle: 'Membres' },
+]
+
+export default function App() {
+  const [page, setPage] = useState('accueil')
+
+  const bouton = (onglet, classes) => (
+    <button key={onglet.id} onClick={() => setPage(onglet.id)} className={classes(page === onglet.id)}>
+      {onglet.libelle}
+    </button>
+  )
+
+  return (
+    <div className="min-h-dvh">
+      <header className="border-b border-encre/15 bg-papier">
+        <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-4">
+          <p className="font-titre text-lg font-semibold">Carnet de tontine</p>
+          <nav className="hidden gap-1 md:flex">
+            {onglets.map((o) => bouton(o, (actif) => `rounded-md px-4 py-2 text-sm ${actif ? 'bg-encre text-page' : 'text-crayon hover:text-encre'}`))}
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-2xl px-4 pt-6 pb-28 md:pb-12">
+        {page === 'accueil' && <Accueil allerA={setPage} />}
+        {page === 'membres' && <Membres />}
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-0 border-t border-encre/15 bg-papier/95 pb-[env(safe-area-inset-bottom)] md:hidden">
+        <div className="mx-auto flex max-w-2xl">
+          {onglets.map((o) => bouton(o, (actif) => `flex-1 py-4 text-sm ${actif ? 'font-semibold text-encre' : 'text-crayon'}`))}
+        </div>
+      </nav>
+    </div>
+  )
+}

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Direction visuelle : le carnet de la trésorière.
+   Papier ligné, marge rouge, encre bleue, tampon rouge. Aucune police téléchargée : polices du téléphone. */
+@theme {
+  --color-papier: #f7f2e7;
+  --color-page: #fffdf7;
+  --color-encre: #1f2d4d;
+  --color-crayon: #6f6a5f;
+  --color-ligne: #d9e2ef;
+  --color-marge: #e0625a;
+  --color-tampon: #b42318;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-titre: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-papier);
+    color: var(--color-encre);
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-titre);
+  }
+}
+
+@layer components {
+  /* Une page du carnet : lignes horizontales et marge rouge à gauche */
+  .page-carnet {
+    @apply relative overflow-hidden rounded-sm bg-page pb-3 shadow-sm;
+    background-image:
+      linear-gradient(to right, transparent 2.75rem, var(--color-marge) 2.75rem, var(--color-marge) calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(3rem - 1px), var(--color-ligne) calc(3rem - 1px), var(--color-ligne) 3rem);
+  }
+  .ligne-carnet {
+    @apply relative flex h-12 items-end gap-3 pr-4 pb-2.5 pl-14;
+  }
+  .chiffre {
+    font-variant-numeric: tabular-nums;
+  }
+  .bouton-encre {
+    @apply rounded-md bg-encre px-5 py-3 font-semibold text-page transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .bouton-trait {
+    @apply rounded-md border border-encre/30 bg-page px-5 py-3 font-semibold transition active:scale-[0.98];
+  }
+  .champ {
+    @apply rounded-md border border-encre/25 bg-page px-3 py-2.5 outline-none focus:border-encre;
+  }
+  .tampon {
+    @apply inline-block -rotate-6 rounded border-2 border-tampon px-2 py-0.5 text-xs font-bold tracking-wider text-tampon uppercase;
+  }
+}

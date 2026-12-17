@@ -1,0 +1,20 @@
+# Carnet de tontine
+
+Application web qui sert de carnet à la trésorière d'une tontine tournante, au Bénin ou au Togo. Démonstration de la formation : chaque version ajoute une fonction à la précédente.
+
+## L'angle, à respecter dans chaque demande
+- L'appli **ne touche jamais l'argent** : elle ne collecte, ne conserve et ne transfère rien. Elle note seulement ce qui s'est passé (espèces ou Mobile Money, en dehors de l'appli).
+- Groupe fermé de personnes qui se connaissent : **aucune fonction pour recruter** ou ouvrir la tontine au public. Au Bénin, la collecte d'épargne auprès du public et les tontines « en ligne » sont interdites sans agrément.
+- Pas de prêts ni d'intérêts. Pas de classement public des retardataires : un rappel se fait en privé, poliment.
+- La mention (`MENTION` dans `src/donnees.js`) reste visible sur l'accueil.
+
+## Comment travailler
+- Réponds en français, avec des mots simples. Explique en une ou deux phrases ce que tu as changé et comment le tester.
+- Une fonction à la fois ; propose de découper une demande trop grosse.
+- Après chaque fonction, propose 3 à 5 scénarios de test dans `TESTS.md` (« je fais → je vois »), dont au moins un cas limite.
+- N'ajoute pas de bibliothèque sans demander. Rien ne doit être chargé depuis Internet : l'appli marche hors ligne.
+
+## L'application
+- React + Vite + Tailwind CSS, en JavaScript. Pensée pour un téléphone Android d'entrée de gamme ; mise en page élargie à partir de `md:`.
+- Montants en FCFA avec `formatFCFA` (`src/argent.js`), dates avec `src/dates.js`.
+- **Direction visuelle : le carnet de la trésorière.** Papier ligné, marge rouge, encre bleue, tampon rouge. Tout est dans `src/index.css` : couleurs dans `@theme`, éléments dans `@layer components` (`page-carnet`, `ligne-carnet`, `bouton-encre`, `bouton-trait`, `champ`, `tampon`, `chiffre`). Utilise ces classes. Pas de dégradés, pas d'emojis, pas d'ombres colorées.
