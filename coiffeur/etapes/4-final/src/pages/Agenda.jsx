@@ -45,6 +45,7 @@ export default function Agenda() {
             <button
               key={j}
               onClick={() => setDate(j)}
+              aria-pressed={j === date}
               className={`choix flex w-[4.5rem] shrink-0 flex-col items-center py-3 md:w-auto ${j === date ? 'choix-actif' : ''}`}
             >
               <span className="text-xs">{jour}</span>
@@ -79,7 +80,7 @@ export default function Agenda() {
           const service = services.find((s) => s.id === rdv.serviceId)
           const annule = rdv.statut === 'annulé'
           return (
-            <li key={rdv.id} className={`carte p-5 ${annule ? 'opacity-50' : ''}`}>
+            <li key={rdv.id} className={`carte p-5 ${annule ? 'indisponible' : ''}`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-lg font-semibold">{rdv.heure.replace(':', 'h')}</p>
