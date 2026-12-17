@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { verifierCoordonnees, creerRendezVous, rendezVousDuJour, changerStatut, modifierRendezVous, mesRendezVous, resumeDuJour } from './rendezvous.js'
+import { verifierCoordonnees, creerRendezVous, rendezVousDuJour, changerStatut, modifierRendezVous, mesRendezVous, resumeDuJour, libelleStatut } from './rendezvous.js'
 
 test('verifierCoordonnees demande un nom et un numéro valable', () => {
   assert.equal(verifierCoordonnees('', '0197000000'), 'Indiquez votre nom.')
@@ -58,4 +58,11 @@ test('resumeDuJour compte les rendez-vous non annulés', () => {
     { prix: 10000, statut: 'annulé', paiement: { montant: 3000 } },
   ]
   assert.deepEqual(resumeDuJour(duJour), { nombre: 2, total: 6500, acomptes: 1500 })
+})
+
+test('libelleStatut traduit chaque étape du rendez-vous', () => {
+  assert.equal(libelleStatut('en attente'), 'En attente du salon')
+  assert.equal(libelleStatut('validé'), 'Acompte à payer')
+  assert.equal(libelleStatut('réservé'), 'Réservé')
+  assert.equal(libelleStatut('annulé'), 'Annulé')
 })

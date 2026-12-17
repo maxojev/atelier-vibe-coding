@@ -35,3 +35,23 @@ export function changerStatut(liste, id, statut) {
 export function modifierRendezVous(liste, id, changements) {
   return liste.map((r) => (r.id === id ? { ...r, ...changements } : r))
 }
+
+// Les rendez-vous à venir d'un client, reconnus par les 8 derniers chiffres de son téléphone.
+export function mesRendezVous(liste, telephone, aujourdhui) {
+  const fin = (t) => t.replace(/\D/g, '').slice(-8)
+  return liste
+    .filter((r) => fin(r.telephone) === fin(telephone) && r.date >= aujourdhui && r.statut !== 'annulé')
+    .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure))
+}
+
+// Le parcours d'un rendez-vous : la cliente demande, le salon valide, la cliente paie l'acompte.
+const LIBELLES = {
+  'en attente': 'En attente du salon',
+  'validé': 'Acompte à payer',
+  'réservé': 'Réservé',
+  'annulé': 'Annulé',
+}
+
+export function libelleStatut(statut) {
+  return LIBELLES[statut] ?? statut
+}

@@ -23,7 +23,7 @@ export default function Agenda() {
     <section>
       <h1 className="text-2xl font-bold">Agenda du salon</h1>
 
-      <select value={date} onChange={(e) => setDate(e.target.value)} className="mt-4 w-full border-2 border-encre px-3 py-2">
+      <select value={date} onChange={(e) => setDate(e.target.value)} className="mt-4 w-full champ">
         {jours.map((jour) => (
           <option key={jour} value={jour}>
             {formatJour(jour)}
@@ -38,10 +38,10 @@ export default function Agenda() {
           const service = services.find((s) => s.id === rdv.serviceId)
           const annule = rdv.statut === 'annulé'
           return (
-            <li key={rdv.id} className={`border-2 border-encre p-4 ${annule ? 'opacity-50' : ''}`}>
+            <li key={rdv.id} className={`carte p-4 ${annule ? 'opacity-50' : ''}`}>
               <div className="flex justify-between font-semibold">
                 <span>{rdv.heure.replace(':', 'h')}</span>
-                <span className="text-sm uppercase">{rdv.statut}</span>
+                <span className="statut">{rdv.statut}</span>
               </div>
               <p className="mt-1">{service?.nom} · {formatFCFA(rdv.prix)}</p>
               <p className="text-sm text-discret">
@@ -49,10 +49,10 @@ export default function Agenda() {
               </p>
               {rdv.statut === 'en attente' && (
                 <div className="mt-3 grid grid-cols-2 gap-2">
-                  <button onClick={() => changer(rdv.id, 'confirmé')} className="border-2 border-encre bg-encre py-2 font-semibold text-white">
+                  <button onClick={() => changer(rdv.id, 'confirmé')} className="bouton-principal py-2">
                     Confirmer
                   </button>
-                  <button onClick={() => changer(rdv.id, 'annulé')} className="border-2 border-encre py-2 font-semibold">
+                  <button onClick={() => changer(rdv.id, 'annulé')} className="bouton py-2">
                     Annuler
                   </button>
                 </div>

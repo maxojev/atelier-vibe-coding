@@ -29,5 +29,14 @@ export function lireRendezVous() {
 }
 
 export function ecrireRendezVous(rendezVous) {
-  ecrire(CLE_STOCKAGE, { rendezVous })
+  ecrire(CLE_STOCKAGE, { ...lire(CLE_STOCKAGE, {}), rendezVous })
+}
+
+// Le téléphone du client sur cet appareil, pour retrouver « Mes rendez-vous ».
+export function lireMonTelephone() {
+  return lire(CLE_STOCKAGE, {})?.monTelephone ?? null
+}
+
+export function ecrireMonTelephone(monTelephone) {
+  ecrire(CLE_STOCKAGE, { ...lire(CLE_STOCKAGE, {}), monTelephone })
 }

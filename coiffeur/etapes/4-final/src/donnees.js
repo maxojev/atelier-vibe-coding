@@ -24,8 +24,8 @@ export const services = [
 export function exemplesRendezVous(aujourdhui = new Date()) {
   const [jour1, jour2] = joursOuverts(aujourdhui, 2)
   return [
-    { id: 'exemple-1', serviceId: 'tresses-simples', duree: 120, prix: 5000, date: jour1, heure: '09:00', nom: 'Afi Mensah', telephone: '01 97 12 34 56', statut: 'confirmé' },
+    { id: 'exemple-1', serviceId: 'tresses-simples', duree: 120, prix: 5000, date: jour1, heure: '09:00', nom: 'Afi Mensah', telephone: '01 97 12 34 56', statut: 'réservé', paiement: { operateur: 'MTN MoMo', montant: 1500, reference: 'SIM-EXEMPLE', payeLe: null } },
     { id: 'exemple-2', serviceId: 'coupe-homme', duree: 30, prix: 1500, date: jour1, heure: '15:30', nom: 'Koffi Agbodjan', telephone: '01 66 45 78 90', statut: 'en attente' },
-    { id: 'exemple-3', serviceId: 'nattes-meches', duree: 180, prix: 10000, date: jour2, heure: '10:00', nom: 'Rachida Bello', telephone: '01 95 22 10 33', statut: 'en attente' },
+    { id: 'exemple-3', serviceId: 'nattes-meches', duree: 180, prix: 10000, date: jour2, heure: '10:00', nom: 'Rachida Bello', telephone: '01 95 22 10 33', statut: 'validé' },
   ]
 }

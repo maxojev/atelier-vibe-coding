@@ -10,13 +10,13 @@ export default function Accueil({ allerA }) {
       <p className="mt-2 text-discret">{salon.horaires}</p>
 
       <div className="mt-8 flex flex-col gap-3">
-        <button onClick={() => allerA('rendez-vous')} className="border-2 border-encre bg-encre py-3 font-semibold text-white">
+        <button onClick={() => allerA('rendez-vous')} className="bouton-principal py-3">
           Prendre rendez-vous
         </button>
-        <button onClick={() => allerA('services')} className="border-2 border-encre py-3 font-semibold">
+        <button onClick={() => allerA('services')} className="bouton py-3">
           Voir les services et les prix
         </button>
-        <a href={`tel:${salon.telephone.replaceAll(' ', '')}`} className="border-2 border-encre py-3 text-center font-semibold">
+        <a href={`tel:${salon.telephone.replaceAll(' ', '')}`} className="bouton py-3 text-center">
           Appeler : {salon.telephone}
         </a>
       </div>

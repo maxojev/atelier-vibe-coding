@@ -7,7 +7,7 @@ import { verifierCoordonnees, creerRendezVous } from '../rendezvous.js'
 import { CLE_STOCKAGE, lire, ecrire } from '../stockage.js'
 
 const choix = (actif) =>
-  `border-2 border-encre px-3 py-2 ${actif ? 'bg-encre text-white' : ''}`
+  `choix px-3 py-2.5 ${actif ? 'choix-actif' : ''}`
 
 export default function RendezVous() {
   const [serviceId, setServiceId] = useState(null)
@@ -42,7 +42,7 @@ export default function RendezVous() {
     return (
       <section>
         <h1 className="text-2xl font-bold">Rendez-vous enregistré</h1>
-        <div className="mt-5 border-2 border-encre p-4">
+        <div className="mt-5 carte p-4">
           <p className="font-semibold">{service.nom}</p>
           <p>
             Le {formatJour(confirme.date)} à {confirme.heure.replace(':', 'h')}
@@ -52,7 +52,7 @@ export default function RendezVous() {
           </p>
           <p className="mt-3 text-sm">Au nom de {confirme.nom}, {confirme.telephone}</p>
         </div>
-        <button onClick={recommencer} className="mt-5 w-full border-2 border-encre py-3 font-semibold">
+        <button onClick={recommencer} className="mt-5 w-full bouton py-3">
           Prendre un autre rendez-vous
         </button>
       </section>
@@ -110,7 +110,7 @@ export default function RendezVous() {
           <h2 className="mb-2 font-semibold">4. Vos coordonnées</h2>
           <label className="block text-sm">
             Nom
-            <input value={nom} onChange={(e) => setNom(e.target.value)} className="mt-1 w-full border-2 border-encre px-3 py-2" />
+            <input value={nom} onChange={(e) => setNom(e.target.value)} className="mt-1 w-full champ" />
           </label>
           <label className="mt-3 block text-sm">
             Téléphone
@@ -119,11 +119,11 @@ export default function RendezVous() {
               onChange={(e) => setTelephone(e.target.value)}
               inputMode="tel"
               placeholder="01 97 00 00 00"
-              className="mt-1 w-full border-2 border-encre px-3 py-2"
+              className="mt-1 w-full champ"
             />
           </label>
           {erreur && <p className="mt-3 font-semibold">{erreur}</p>}
-          <button onClick={confirmer} className="mt-5 w-full border-2 border-encre bg-encre py-3 font-semibold text-white">
+          <button onClick={confirmer} className="mt-5 w-full bouton-principal py-3">
             Confirmer le rendez-vous
           </button>
         </div>

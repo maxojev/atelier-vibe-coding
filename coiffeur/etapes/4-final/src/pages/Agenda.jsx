@@ -2,10 +2,11 @@
 import { useState } from 'react'
 import { services, salon } from '../donnees.js'
 import { lienWhatsApp } from '../whatsapp.js'
-import { messageRappel } from '../messages.js'
+import { messageRappel, messageDemandeAcompte } from '../messages.js'
+import { montantAcompte } from '../paiement.js'
 import { formatFCFA } from '../argent.js'
 import { joursOuverts, formatJour } from '../creneaux.js'
-import { rendezVousDuJour, changerStatut, resumeDuJour } from '../rendezvous.js'
+import { rendezVousDuJour, changerStatut, resumeDuJour, libelleStatut } from '../rendezvous.js'
 import { lireRendezVous, ecrireRendezVous, reinitialiser } from '../stockage.js'
 
 export default function Agenda() {
@@ -32,7 +33,7 @@ export default function Agenda() {
     <section>
       <h1 className="text-2xl font-bold">Agenda du salon</h1>
 
-      <select value={date} onChange={(e) => setDate(e.target.value)} className="mt-4 w-full border-2 border-encre px-3 py-2">
+      <select value={date} onChange={(e) => setDate(e.target.value)} className="mt-4 w-full champ">
         {jours.map((jour) => (
           <option key={jour} value={jour}>
             {formatJour(jour)}
@@ -40,12 +41,12 @@ export default function Agenda() {
         ))}
       </select>
 
-      <dl className="mt-4 grid grid-cols-3 border-2 border-encre text-center">
+      <dl className="mt-4 grid grid-cols-3 carte text-center">
         <div className="p-2">
           <dt className="text-xs text-discret">Rendez-vous</dt>
           <dd className="font-bold">{resume.nombre}</dd>
         </div>
-        <div className="border-x-2 border-encre p-2">
+        <div className="border-x border-trait p-2">
           <dt className="text-xs text-discret">Attendu</dt>
           <dd className="font-bold">{formatFCFA(resume.total)}</dd>
         </div>
@@ -62,21 +63,43 @@ export default function Agenda() {
           const service = services.find((s) => s.id === rdv.serviceId)
           const annule = rdv.statut === 'annulé'
           return (
-            <li key={rdv.id} className={`border-2 border-encre p-4 ${annule ? 'opacity-50' : ''}`}>
+            <li key={rdv.id} className={`carte p-4 ${annule ? 'opacity-50' : ''}`}>
               <div className="flex justify-between font-semibold">
                 <span>{rdv.heure.replace(':', 'h')}</span>
-                <span className="text-sm uppercase">{rdv.statut}</span>
+                <span className="statut">{libelleStatut(rdv.statut)}</span>
               </div>
               <p className="mt-1">{service?.nom} · {formatFCFA(rdv.prix)}</p>
               <p className="text-sm text-discret">
                 {rdv.nom} · <a href={`tel:${rdv.telephone.replace(/\s/g, '')}`} className="underline">{rdv.telephone}</a>
               </p>
-              <p className="mt-1 text-sm">
-                {rdv.paiement
-                  ? `Acompte ${formatFCFA(rdv.paiement.montant)} (${rdv.paiement.operateur}), reste ${formatFCFA(rdv.prix - rdv.paiement.montant)}`
-                  : `À payer au salon : ${formatFCFA(rdv.prix)}`}
-              </p>
-              {!annule && (
+              {rdv.paiement && (
+                <p className="mt-1 text-sm">
+                  Acompte {formatFCFA(rdv.paiement.montant)} ({rdv.paiement.operateur}), reste{' '}
+                  {formatFCFA(rdv.prix - rdv.paiement.montant)}
+                </p>
+              )}
+
+              {rdv.statut === 'en attente' && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <button onClick={() => changer(rdv.id, 'validé')} className="bouton-principal py-2">
+                    Valider
+                  </button>
+                  <button onClick={() => changer(rdv.id, 'annulé')} className="bouton py-2">
+                    Refuser
+                  </button>
+                </div>
+              )}
+              {rdv.statut === 'validé' && (
+                <a
+                  href={lienWhatsApp(rdv.telephone, messageDemandeAcompte(rdv, service?.nom, salon.nom, montantAcompte(rdv.prix)))}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 block bouton py-2 text-center"
+                >
+                  Demander l'acompte sur WhatsApp
+                </a>
+              )}
+              {rdv.statut === 'réservé' && (
                 <a
                   href={lienWhatsApp(rdv.telephone, messageRappel(rdv, service?.nom, salon.nom))}
                   target="_blank"
@@ -85,16 +108,6 @@ export default function Agenda() {
                 >
                   Envoyer un rappel WhatsApp
                 </a>
-              )}
-              {rdv.statut === 'en attente' && (
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <button onClick={() => changer(rdv.id, 'confirmé')} className="border-2 border-encre bg-encre py-2 font-semibold text-white">
-                    Confirmer
-                  </button>
-                  <button onClick={() => changer(rdv.id, 'annulé')} className="border-2 border-encre py-2 font-semibold">
-                    Annuler
-                  </button>
-                </div>
               )}
             </li>
           )

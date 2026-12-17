@@ -52,3 +52,15 @@ export function resumeDuJour(duJour) {
     acomptes: actifs.reduce((somme, r) => somme + (r.paiement?.montant ?? 0), 0),
   }
 }
+
+// Le parcours d'un rendez-vous : la cliente demande, le salon valide, la cliente paie l'acompte.
+const LIBELLES = {
+  'en attente': 'En attente du salon',
+  'validé': 'Acompte à payer',
+  'réservé': 'Réservé',
+  'annulé': 'Annulé',
+}
+
+export function libelleStatut(statut) {
+  return LIBELLES[statut] ?? statut
+}

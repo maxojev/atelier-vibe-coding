@@ -12,3 +12,7 @@ export function messageRappel(rdv, serviceNom, nomSalon) {
   const acompte = rdv.paiement ? ` Acompte reçu : ${formatFCFA(rdv.paiement.montant)}.` : ''
   return `Bonjour ${rdv.nom}, le ${nomSalon} vous rappelle votre rendez-vous ${serviceNom} ${quand(rdv)}.${acompte} À bientôt !`
 }
+
+export function messageDemandeAcompte(rdv, serviceNom, nomSalon, montant) {
+  return `Bonjour ${rdv.nom}, le ${nomSalon} a validé votre demande : ${serviceNom} ${quand(rdv)}. Pour bloquer votre place, payez l'acompte de ${formatFCFA(montant)} dans l'appli, rubrique « Mes prochains rendez-vous ».`
+}

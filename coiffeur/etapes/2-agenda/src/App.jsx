@@ -24,14 +24,14 @@ export default function App() {
         {page === 'agenda' && <Agenda />}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 border-t-2 border-encre bg-fond">
+      <nav className="fixed inset-x-0 bottom-0 border-t border-trait bg-carte/90 backdrop-blur">
         <ul className="mx-auto flex max-w-md">
           {onglets.map((onglet) => (
             <li key={onglet.id} className="flex-1">
               <button
                 onClick={() => setPage(onglet.id)}
                 className={`w-full py-4 text-sm whitespace-nowrap ${
-                  page === onglet.id ? 'font-bold underline underline-offset-4' : 'text-discret'
+                  page === onglet.id ? 'font-semibold text-encre' : 'text-discret'
                 }`}
               >
                 {onglet.libelle}

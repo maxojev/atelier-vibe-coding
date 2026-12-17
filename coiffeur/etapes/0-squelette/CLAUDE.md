@@ -13,5 +13,5 @@ Application web de prise de rendez-vous pour un salon de coiffure, au Bénin ou 
 - Pensée d'abord pour le téléphone (largeur maximale `max-w-md`).
 - Montants en FCFA avec `formatFCFA` (`src/argent.js`), durées avec `formatDuree` (`src/temps.js`).
 - Données d'exemple dans `src/donnees.js`. Données saisies gardées dans le navigateur avec `lire` / `ecrire` (`src/stockage.js`) et la clé `CLE_STOCKAGE`.
-- Le squelette est volontairement brut (noir et blanc, comme une maquette). Le groupe lui donne une identité visuelle qui correspond à son angle : couleurs et police dans `src/index.css` (`@theme`). Ne choisis pas un style à sa place : demande-lui sa cible et l'ambiance voulue. Pas de dégradés violets ni d'emojis décoratifs.
+- Le style est volontairement sobre et sans couleur. Le groupe lui donne une identité visuelle qui correspond à son angle. Tout le style est dans `src/index.css` : couleurs et police dans `@theme`, formes des éléments (`carte`, `bouton`, `bouton-principal`, `champ`, `choix`, `statut`) dans `@layer components`. Utilise ces classes plutôt que de répéter des styles dans les pages. Ne choisis pas un style à sa place : demande-lui sa cible et l'ambiance voulue. Pas de dégradés violets ni d'emojis décoratifs.
 - Le paiement est simulé : aucun vrai paiement mobile dans cette version.

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { verifierCoordonnees, creerRendezVous, rendezVousDuJour, changerStatut, modifierRendezVous } from './rendezvous.js'
+import { verifierCoordonnees, creerRendezVous, rendezVousDuJour, changerStatut, modifierRendezVous, mesRendezVous, libelleStatut } from './rendezvous.js'
 
 test('verifierCoordonnees demande un nom et un numéro valable', () => {
   assert.equal(verifierCoordonnees('', '0197000000'), 'Indiquez votre nom.')
@@ -38,4 +38,22 @@ test('modifierRendezVous ajoute des informations à un seul rendez-vous', () => 
   assert.equal(apres[1].paiement.montant, 500)
   assert.equal(apres[1].statut, 'en attente')
   assert.equal(apres[0].paiement, undefined)
+})
+
+test('mesRendezVous : mêmes chiffres de téléphone, à venir, non annulés', () => {
+  const liste = [
+    { id: 'a', telephone: '01 97 12 34 56', date: '2027-01-05', heure: '10:00', statut: 'en attente' },
+    { id: 'b', telephone: '0197123456', date: '2027-01-03', heure: '10:00', statut: 'confirmé' },
+    { id: 'c', telephone: '01 97 12 34 56', date: '2027-01-06', heure: '09:00', statut: 'annulé' },
+    { id: 'd', telephone: '01 66 00 00 00', date: '2027-01-05', heure: '11:00', statut: 'en attente' },
+    { id: 'e', telephone: '+229 0197123456', date: '2027-01-04', heure: '16:00', statut: 'confirmé' },
+  ]
+  assert.deepEqual(mesRendezVous(liste, '01 97 12 34 56', '2027-01-04').map((r) => r.id), ['e', 'a'])
+})
+
+test('libelleStatut traduit chaque étape du rendez-vous', () => {
+  assert.equal(libelleStatut('en attente'), 'En attente du salon')
+  assert.equal(libelleStatut('validé'), 'Acompte à payer')
+  assert.equal(libelleStatut('réservé'), 'Réservé')
+  assert.equal(libelleStatut('annulé'), 'Annulé')
 })
