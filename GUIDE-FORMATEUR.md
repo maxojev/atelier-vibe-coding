@@ -71,7 +71,7 @@ Ne modifiez jamais d'abord une étape avancée en espérant « redescendre » en
    - `copié` : nouveau fichier, ajouté aux étapes suivantes ;
    - `conflit` : l'étape suivante a modifié les mêmes lignes ; le fichier contient des blocs `<<<<<<<` à résoudre ;
    - `à supprimer ?` : fichier supprimé dans l'étape N, à retirer à la main si besoin.
-4. **Résoudre les conflits** : dans l'application Claude, onglet Code ouvert à la racine du dépôt, tapez `/propager N` (vous pouvez aussi lui confier l'étape 3 entière). Claude résout chaque conflit en gardant **la modification de l'étape N et la logique propre à l'étape suivante**. Relisez ce qu'il propose.
+4. **Résoudre les conflits** : dans l'application Claude, onglet Code ouvert à la racine du dépôt, tapez `/propager N` (vous pouvez aussi lui confier directement le point 3 : il lance la propagation lui-même). Claude résout chaque conflit en gardant **la modification de l'étape N et la logique propre à l'étape suivante**. Relisez ce qu'il propose.
 5. **Vérifier** : `npm test`, puis `npm run etape -- K` pour chaque étape touchée, et sa fiche `TESTS.md`.
 6. **Enregistrer** : un seul commit pour la modification et sa propagation, par exemple « Réservation : nouveau titre, propagé aux étapes 2 à 4 ».
 
