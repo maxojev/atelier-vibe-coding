@@ -29,5 +29,5 @@ Dans ce MVP, tout se passe sur un seul téléphone : on réserve dans l'onglet R
 | 0 · squelette | Accueil du salon, services et prix. La page Rendez-vous est à construire. |
 | 1 · réservation | Réservation en 3 écrans : service, créneau, coordonnées. Le premier créneau libre est proposé ; les heures prises et les jours fermés sont visibles. |
 | 2 · agenda | Le salon voit ses rendez-vous jour par jour, les confirme ou les annule. |
-| 3 · paiement | Le salon valide la demande, puis la cliente paie l'acompte par MTN MoMo ou Moov Money (simulé) dans « Mes prochains rendez-vous ». Messages WhatsApp prêts à envoyer. |
+| 3 · paiement | Le salon valide la demande, puis la cliente paie l'acompte par MTN MoMo ou Moov Money (simulé) dans « Mes prochains rendez-vous ». Messages WhatsApp réels, numéro du salon réglable dans l'Agenda. |
 | 4 · final | La cliente peut annuler. Le salon a un résumé du jour et peut remettre les données d'exemple. |

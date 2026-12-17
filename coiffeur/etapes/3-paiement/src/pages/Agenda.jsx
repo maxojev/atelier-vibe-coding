@@ -7,6 +7,7 @@ import { montantAcompte } from '../paiement.js'
 import { formatFCFA } from '../argent.js'
 import { joursOuverts, partiesJour } from '../creneaux.js'
 import { rendezVousDuJour, changerStatut, libelleStatut } from '../rendezvous.js'
+import ReglageWhatsApp from '../composants/ReglageWhatsApp.jsx'
 import { lireRendezVous, ecrireRendezVous } from '../stockage.js'
 
 export default function Agenda() {
@@ -111,6 +112,8 @@ export default function Agenda() {
           )
         })}
       </ul>
+
+      <ReglageWhatsApp />
     </section>
   )
 }

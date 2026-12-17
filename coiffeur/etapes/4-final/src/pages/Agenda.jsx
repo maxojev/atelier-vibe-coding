@@ -7,6 +7,7 @@ import { montantAcompte } from '../paiement.js'
 import { formatFCFA } from '../argent.js'
 import { joursOuverts, partiesJour } from '../creneaux.js'
 import { rendezVousDuJour, changerStatut, resumeDuJour, libelleStatut } from '../rendezvous.js'
+import ReglageWhatsApp from '../composants/ReglageWhatsApp.jsx'
 import { lireRendezVous, ecrireRendezVous, reinitialiser } from '../stockage.js'
 
 export default function Agenda() {
@@ -58,15 +59,15 @@ export default function Agenda() {
       <dl className="carte mt-6 grid grid-cols-3 divide-x divide-trait text-center">
         <div className="px-2 py-4">
           <dt className="text-xs text-discret">Rendez-vous</dt>
-          <dd className="mt-1 text-lg font-semibold">{resume.nombre}</dd>
+          <dd className="mt-1 font-semibold md:text-lg">{resume.nombre}</dd>
         </div>
         <div className="px-2 py-4">
           <dt className="text-xs text-discret">Attendu</dt>
-          <dd className="mt-1 text-lg font-semibold whitespace-nowrap">{formatFCFA(resume.total)}</dd>
+          <dd className="mt-1 font-semibold whitespace-nowrap md:text-lg">{formatFCFA(resume.total)}</dd>
         </div>
         <div className="px-2 py-4">
           <dt className="text-xs text-discret">Acomptes</dt>
-          <dd className="mt-1 text-lg font-semibold whitespace-nowrap">{formatFCFA(resume.acomptes)}</dd>
+          <dd className="mt-1 font-semibold whitespace-nowrap md:text-lg">{formatFCFA(resume.acomptes)}</dd>
         </div>
       </dl>
 
@@ -131,6 +132,8 @@ export default function Agenda() {
           )
         })}
       </ul>
+
+      <ReglageWhatsApp />
 
       <button onClick={remettreExemples} className="mt-12 w-full py-3 text-sm text-discret underline">
         Remettre les données d'exemple

@@ -1,14 +1,15 @@
 // Prise de rendez-vous en 3 écrans : le service, le jour et l'heure, les coordonnées.
 import { useState } from 'react'
-import { services, salon, exemplesFermetures } from '../donnees.js'
+import { services, exemplesFermetures } from '../donnees.js'
 import { formatFCFA } from '../argent.js'
 import { formatDuree } from '../temps.js'
 import { joursOuverts, formatJour, premierCreneauLibre } from '../creneaux.js'
 import { verifierCoordonnees, creerRendezVous } from '../rendezvous.js'
-import { lireRendezVous, ecrireRendezVous, lireMonTelephone, ecrireMonTelephone } from '../stockage.js'
+import { lireRendezVous, ecrireRendezVous, lireMonTelephone, ecrireMonTelephone, lireNumeroSalon } from '../stockage.js'
 import { lienWhatsApp } from '../whatsapp.js'
 import { messageAuSalon } from '../messages.js'
 import ChoixCreneau from '../composants/ChoixCreneau.jsx'
+import { NOTE_ORDINATEUR } from '../composants/ReglageWhatsApp.jsx'
 import MesRendezVous from '../composants/MesRendezVous.jsx'
 
 const TITRES = { 1: 'Choisissez un service', 2: 'Choisissez un créneau', 3: 'Vos coordonnées' }
@@ -65,13 +66,14 @@ export default function RendezVous() {
         <Recapitulatif service={service} date={confirme.date} heure={confirme.heure} />
         <div className="mt-8 flex flex-col gap-3">
           <a
-            href={lienWhatsApp(salon.telephone, messageAuSalon(confirme, service.nom))}
+            href={lienWhatsApp(lireNumeroSalon(), messageAuSalon(confirme, service.nom))}
             target="_blank"
             rel="noreferrer"
             className="bouton py-3.5 text-center"
           >
             Prévenir le salon sur WhatsApp
           </a>
+          <p className="hidden text-center text-xs text-discret md:block">{NOTE_ORDINATEUR}</p>
           <button onClick={recommencer} className="py-3 text-sm text-discret underline">
             Prendre un autre rendez-vous
           </button>

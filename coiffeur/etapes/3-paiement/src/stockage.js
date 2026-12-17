@@ -1,4 +1,4 @@
-import { exemplesRendezVous } from './donnees.js'
+import { exemplesRendezVous, salon } from './donnees.js'
 
 // Garde les données dans le navigateur (localStorage).
 // Si le navigateur refuse ou si les données sont abîmées, on repart des valeurs par défaut.
@@ -39,4 +39,14 @@ export function lireMonTelephone() {
 
 export function ecrireMonTelephone(monTelephone) {
   ecrire(CLE_STOCKAGE, { ...lire(CLE_STOCKAGE, {}), monTelephone })
+}
+
+// Le numéro WhatsApp du salon. Par défaut celui des données d'exemple ;
+// pour un test réel, mettez un vrai numéro dans l'onglet Agenda.
+export function lireNumeroSalon() {
+  return lire(CLE_STOCKAGE, {})?.numeroSalon ?? salon.telephone
+}
+
+export function ecrireNumeroSalon(numeroSalon) {
+  ecrire(CLE_STOCKAGE, { ...lire(CLE_STOCKAGE, {}), numeroSalon })
 }
