@@ -19,6 +19,12 @@ Pour installer, suivez [INSTALLATION.md](INSTALLATION.md).
 
 Dans ce MVP, tout se passe sur un seul téléphone : on réserve dans l'onglet Rendez-vous, puis on joue le salon dans l'onglet Agenda.
 
+## Tester
+
+L'IA écrit le code, vous vérifiez. Chaque étape a sa fiche `TESTS.md` : des scénarios à dérouler sur le téléphone (« je fais → je vois »), à cocher un par un. Dans `coiffeur/atelier/`, la fiche est un modèle à compléter après chaque fonction ajoutée.
+
+Les profils techniques peuvent aussi lancer les tests automatiques de la logique (créneaux, acompte, téléphones) avec `npm test`.
+
 ## Où travailler
 
 - Pendant l'atelier, on modifie **uniquement** le dossier `coiffeur/atelier/`. C'est ce dossier qu'on ouvre dans l'onglet **Code** de l'application Claude.

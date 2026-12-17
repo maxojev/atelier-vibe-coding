@@ -5,6 +5,7 @@ Application web de prise de rendez-vous pour un salon de coiffure, au Bénin ou 
 ## Comment travailler
 - Réponds en français, avec des mots simples. Explique en une ou deux phrases ce que tu as changé et comment le tester.
 - Une fonction à la fois. Si une demande est trop grosse, propose de la découper avant de coder.
+- Après chaque fonction ajoutée, propose 3 à 5 scénarios de test dans `TESTS.md` (« je fais → je vois »), dont au moins un cas limite. Le groupe les déroule sur le téléphone.
 - Ne supprime pas une fonction existante sans le dire.
 - N'ajoute pas de nouvelle bibliothèque sans demander. Rien ne doit être chargé depuis Internet (polices, images, scripts) : l'appli doit marcher hors ligne.
 
