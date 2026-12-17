@@ -22,7 +22,7 @@ export default function MesRendezVous() {
 
   function annuler(id) {
     if (!window.confirm('Annuler ce rendez-vous ?')) return
-    enregistrer(changerStatut(tous, id, 'annulé'))
+    enregistrer(changerStatut(lireRendezVous(), id, 'annulé'))
   }
 
   return (
@@ -55,7 +55,7 @@ export default function MesRendezVous() {
               </p>
             )}
 
-            <button onClick={() => annuler(rdv.id)} className="mt-2 text-sm text-discret underline">
+            <button onClick={() => annuler(rdv.id)} className="mt-1 inline-flex min-h-11 items-center text-sm text-discret underline">
               Annuler ce rendez-vous
             </button>
           </li>

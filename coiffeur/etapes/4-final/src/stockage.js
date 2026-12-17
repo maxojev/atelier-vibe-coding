@@ -41,9 +41,10 @@ export function ecrireMonTelephone(monTelephone) {
   ecrire(CLE_STOCKAGE, { ...lire(CLE_STOCKAGE, {}), monTelephone })
 }
 
-// Efface tout et repart des données d'exemple.
+// Efface les rendez-vous et repart des exemples ; garde les réglages de l'appareil (numéro du salon, téléphone de la cliente).
 export function reinitialiser() {
-  ecrire(CLE_STOCKAGE, { rendezVous: exemplesRendezVous(), numeroSalon: lire(CLE_STOCKAGE, {})?.numeroSalon })
+  const { numeroSalon, monTelephone } = lire(CLE_STOCKAGE, {}) ?? {}
+  ecrire(CLE_STOCKAGE, { rendezVous: exemplesRendezVous(), numeroSalon, monTelephone })
 }
 
 // Le numéro WhatsApp du salon. Par défaut celui des données d'exemple ;
