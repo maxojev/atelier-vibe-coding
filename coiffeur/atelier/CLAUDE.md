@@ -1,0 +1,17 @@
+# Rendez-vous coiffeur
+
+Application web de prise de rendez-vous pour un salon de coiffure, au Bénin ou au Togo. Projet d'atelier : les personnes qui la construisent débutent, et la plupart ne lisent pas le code.
+
+## Comment travailler
+- Réponds en français, avec des mots simples. Explique en une ou deux phrases ce que tu as changé et comment le tester.
+- Une fonction à la fois. Si une demande est trop grosse, propose de la découper avant de coder.
+- Ne supprime pas une fonction existante sans le dire.
+- N'ajoute pas de nouvelle bibliothèque sans demander. Rien ne doit être chargé depuis Internet (polices, images, scripts) : l'appli doit marcher hors ligne.
+
+## L'application
+- React + Vite + Tailwind CSS, en JavaScript. Lancement : `npm run coiffeur` depuis la racine du dépôt.
+- Pensée d'abord pour le téléphone (largeur maximale `max-w-md`).
+- Montants en FCFA avec `formatFCFA` (`src/argent.js`), durées avec `formatDuree` (`src/temps.js`).
+- Données d'exemple dans `src/donnees.js`. Données saisies gardées dans le navigateur avec `lire` / `ecrire` (`src/stockage.js`) et la clé `CLE_STOCKAGE`.
+- Couleurs dans `src/index.css` (`@theme`). Pas de dégradés violets ni d'emojis décoratifs.
+- Le paiement est simulé : aucun vrai paiement mobile dans cette version.

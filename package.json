@@ -1,0 +1,17 @@
+{
+  "name": "atelier-vibe-coding",
+  "private": true,
+  "description": "Dépôt de la formation vibe coding : de l'idée au MVP",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "coiffeur/atelier",
+    "coiffeur/etapes/*"
+  ],
+  "scripts": {
+    "coiffeur": "npm run dev -w coiffeur-atelier -- --host",
+    "secours": "node scripts/secours.mjs",
+    "test": "node --test"
+  }
+}
