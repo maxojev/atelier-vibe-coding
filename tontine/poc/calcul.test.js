@@ -1,0 +1,98 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  dateDuTour, attenduParTour, caisseDuTour, tourEnCours, retardataires,
+  tirageAuSort, peutRemettre, bilanMembres, nouvelleTontine, payer, remettre,
+} from './calcul.js'
+
+// Un petit groupe : 4 membres, 5 000 FCFA par semaine, départ le lundi 4 janvier 2027.
+const groupe = () =>
+  nouvelleTontine({
+    nom: 'Tontine test',
+    montant: 5000,
+    rythme: 'semaine',
+    debut: '2027-01-04',
+    membres: [
+      { id: 'a', nom: 'Afi' },
+      { id: 'b', nom: 'Bella' },
+      { id: 'c', nom: 'Cécile' },
+      { id: 'd', nom: 'Dédé' },
+    ],
+    ordre: ['c', 'a', 'd', 'b'],
+  })
+
+test('un tour par membre, dans l’ordre choisi', () => {
+  const t = groupe()
+  assert.equal(t.tours.length, 4)
+  assert.deepEqual(t.tours.map((tour) => tour.beneficiaireId), ['c', 'a', 'd', 'b'])
+})
+
+test('dateDuTour : chaque semaine ou chaque mois à partir du départ', () => {
+  assert.equal(dateDuTour('2027-01-04', 'semaine', 1), '2027-01-04')
+  assert.equal(dateDuTour('2027-01-04', 'semaine', 3), '2027-01-18')
+  assert.equal(dateDuTour('2027-01-31', 'mois', 2), '2027-02-28')
+  assert.equal(dateDuTour('2027-01-15', 'mois', 13), '2028-01-15')
+})
+
+test('tout le monde cotise, bénéficiaire compris : 4 × 5 000 = 20 000 FCFA', () => {
+  assert.equal(attenduParTour(groupe()), 20000)
+})
+
+test('la caisse compte les cotisations du tour', () => {
+  let t = groupe()
+  t = payer(t, 1, 'a', 'especes', '2027-01-04')
+  t = payer(t, 1, 'b', 'momo', '2027-01-04')
+  assert.equal(caisseDuTour(t, 1), 10000)
+  assert.equal(caisseDuTour(t, 2), 0)
+})
+
+test("on ne remet la caisse que lorsqu'elle est complète", () => {
+  let t = groupe()
+  for (const id of ['a', 'b', 'c']) t = payer(t, 1, id, 'especes', '2027-01-04')
+  assert.deepEqual(peutRemettre(t, 1), { possible: false, manque: 5000 })
+  t = payer(t, 1, 'd', 'momo', '2027-01-05')
+  assert.deepEqual(peutRemettre(t, 1), { possible: true, manque: 0 })
+  assert.throws(() => remettre(groupe(), 1, '2027-01-04'), /manque 20\s000\sFCFA/)
+})
+
+test('après la remise, le tour en cours avance', () => {
+  let t = groupe()
+  assert.equal(tourEnCours(t).numero, 1)
+  for (const id of ['a', 'b', 'c', 'd']) t = payer(t, 1, id, 'especes', '2027-01-04')
+  t = remettre(t, 1, '2027-01-04')
+  assert.equal(tourEnCours(t).numero, 2)
+  assert.equal(t.tours[0].remisLe, '2027-01-04')
+})
+
+test("retardataires : ceux qui n'ont pas payé une fois la date du tour passée", () => {
+  let t = groupe()
+  t = payer(t, 1, 'a', 'especes', '2027-01-04')
+  assert.deepEqual(retardataires(t, 1, '2027-01-03'), [])
+  assert.deepEqual(retardataires(t, 1, '2027-01-05').map((m) => m.id), ['b', 'c', 'd'])
+})
+
+test('à la fin du cycle, chacun a versé autant qu’il a reçu', () => {
+  let t = groupe()
+  for (let numero = 1; numero <= 4; numero++) {
+    for (const id of ['a', 'b', 'c', 'd']) t = payer(t, numero, id, 'especes', '2027-01-04')
+    t = remettre(t, numero, '2027-01-04')
+  }
+  for (const ligne of bilanMembres(t)) {
+    assert.equal(ligne.verse, 20000)
+    assert.equal(ligne.recu, 20000)
+  }
+  assert.equal(tourEnCours(t), null)
+})
+
+test('tirageAuSort mélange sans perdre ni doubler personne', () => {
+  const ordre = tirageAuSort(['a', 'b', 'c', 'd', 'e'], () => 0.42)
+  assert.equal(ordre.length, 5)
+  assert.deepEqual([...ordre].sort(), ['a', 'b', 'c', 'd', 'e'])
+})
+
+test('payer deux fois le même tour ne compte qu’une fois', () => {
+  let t = groupe()
+  t = payer(t, 1, 'a', 'especes', '2027-01-04')
+  t = payer(t, 1, 'a', 'momo', '2027-01-05')
+  assert.equal(caisseDuTour(t, 1), 5000)
+})

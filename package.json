@@ -7,7 +7,9 @@
   },
   "workspaces": [
     "coiffeur/atelier",
-    "coiffeur/etapes/*"
+    "coiffeur/etapes/*",
+    "tontine/poc",
+    "tontine/v*"
   ],
   "scripts": {
     "coiffeur": "npm run dev -w coiffeur-atelier -- --host",
