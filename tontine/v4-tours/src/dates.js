@@ -18,3 +18,11 @@ export function formatJour(cle) {
   const date = depuisCle(cle)
   return `${JOURS[date.getDay()]} ${date.getDate()} ${MOIS[date.getMonth()]}`
 }
+
+const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+
+// Date courte avec l'année, pour les listes : "5 janv. 2027"
+export function formatDateCourte(cle) {
+  const date = depuisCle(cle)
+  return `${date.getDate()} ${MOIS_COURTS[date.getMonth()]} ${date.getFullYear()}`
+}

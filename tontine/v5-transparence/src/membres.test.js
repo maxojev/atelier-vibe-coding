@@ -26,7 +26,8 @@ test('modifierMembre et retirerMembre ne touchent que le bon membre', () => {
   assert.equal(t.membres[1].nom, 'Bella H.')
   assert.equal(t.membres[0].nom, 'Afiwa')
   t = retirerMembre(t, 'afiwa')
-  assert.deepEqual(t.membres.map((m) => m.nom), ['Bella H.'])
+  assert.deepEqual(t.membres.filter((m) => !m.parti).map((m) => m.nom), ['Bella H.'])
+  assert.equal(t.membres.find((m) => m.id === 'afiwa').parti, true, 'reste dans l’historique')
 })
 
 test('un membre peut garder son propre numéro en le modifiant', () => {
@@ -39,4 +40,9 @@ test('verifierRegles : montant entier positif, nom, date', () => {
   assert.equal(verifierRegles({ nom: 'T', montant: 2500.5, debut: '2027-01-04' }), 'La cotisation doit être un montant en FCFA supérieur à 0.')
   assert.equal(verifierRegles({ nom: 'T', montant: 2500, debut: '' }), 'Choisissez la date du premier tour.')
   assert.equal(verifierRegles({ nom: 'T', montant: 2500, debut: '2027-01-04' }), null)
+})
+
+test('le numéro d’un membre parti peut être repris', () => {
+  const t = retirerMembre(groupe, 'afiwa')
+  assert.equal(verifierMembre(t, { nom: 'Kossiwa', telephone: '+229 01 97 11 22 33' }), null)
 })

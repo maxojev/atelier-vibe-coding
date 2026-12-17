@@ -10,7 +10,7 @@ export function verifierMembre(tontine, { nom, telephone }, idModifie = null) {
   if (!nom.trim()) return 'Indiquez le nom du membre.'
   const probleme = verifierTelephone(telephone)
   if (probleme) return probleme
-  const doublon = tontine.membres.find((m) => m.id !== idModifie && chiffres(m.telephone) === chiffres(telephone))
+  const doublon = tontine.membres.find((m) => !m.parti && m.id !== idModifie && chiffres(m.telephone) === chiffres(telephone))
   if (doublon) return `Ce numéro est déjà celui de ${doublon.nom}.`
   return null
 }
@@ -23,8 +23,9 @@ export function modifierMembre(tontine, id, { nom, telephone }) {
   return { ...tontine, membres: tontine.membres.map((m) => (m.id === id ? { ...m, nom: nom.trim(), telephone: telephone.trim() } : m)) }
 }
 
+// Un membre qui quitte le groupe reste dans l'historique (ce qu'il a versé), marqué « parti ».
 export function retirerMembre(tontine, id) {
-  return { ...tontine, membres: tontine.membres.filter((m) => m.id !== id) }
+  return { ...tontine, membres: tontine.membres.map((m) => (m.id === id ? { ...m, parti: true } : m)) }
 }
 
 export function verifierRegles({ nom, montant, debut }) {

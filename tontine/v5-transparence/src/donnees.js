@@ -43,3 +43,8 @@ export function tontineExemple(aujourdhui = new Date()) {
   }
   return tontine
 }
+
+// Un carnet vide, pour commencer une vraie tontine.
+export function tontineVide(aujourdhui = new Date()) {
+  return nouvelleTontine({ nom: 'Ma tontine', montant: 5000, rythme: 'semaine', debut: versCle(aujourdhui), membres: [] })
+}

@@ -20,14 +20,13 @@ test('messageRappel est poli, privé, et donne le montant', () => {
   assert.match(texte, /Afiwa Mensah/, 'rappelle à qui revient la caisse')
 })
 
-test("messageRecap nomme ceux qui ont payé, mais jamais ceux qui n'ont pas payé", () => {
+test('messageRecap d’un tour ouvert ne nomme personne : des chiffres seulement', () => {
   let t = payer(groupe(), 1, 'a', 'especes', '2027-01-04')
   t = payer(t, 1, 'b', 'momo', '2027-01-04')
   const texte = messageRecap(t, t.tours[0])
-  assert.match(texte, /Ont cotisé \(2 sur 3\) : Afiwa Mensah, Bella Houngbo/)
-  assert.match(texte, /1 cotisation attendue/)
-  assert.doesNotMatch(texte, /Cécile/)
-  assert.match(texte, /10\s000\sFCFA sur 15\s000\sFCFA/)
+  assert.match(texte, /Cotisations notées : 2 sur 3/)
+  assert.match(texte, /10\s000\sFCFA sur 15\s000\sFCFA, pour Afiwa Mensah/)
+  assert.doesNotMatch(texte, /Bella|Cécile/, 'ni les payeurs ni les autres : on ne peut rien déduire')
 })
 
 test('messageRecap d’un tour remis annonce le tour suivant', () => {
@@ -36,6 +35,8 @@ test('messageRecap d’un tour remis annonce le tour suivant', () => {
   t = remettre(t, 1, '2027-01-04')
   const texte = messageRecap(t, t.tours[0])
   assert.match(texte, /15\s000\sFCFA remise à Afiwa Mensah le lundi 4 janvier/)
+  assert.match(texte, /Les 3 membres ont cotisé/)
+  assert.doesNotMatch(texte, /Cécile/)
   assert.match(texte, /Prochain tour : lundi 11 janvier, pour Bella Houngbo/)
 })
 

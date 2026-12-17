@@ -15,6 +15,10 @@
 }
 
 @layer base {
+  html {
+    /* La barre d'onglets fixe ne doit pas cacher l'élément qui a le focus */
+    scroll-padding-bottom: 6rem;
+  }
   body {
     background: var(--color-papier);
     color: var(--color-encre);
@@ -24,6 +28,20 @@
   h2 {
     font-family: var(--font-titre);
   }
+  /* Focus bien visible au clavier, sur tout ce qui se touche */
+  :focus-visible {
+    outline: 2px solid var(--color-encre);
+    outline-offset: 2px;
+  }
+  /* Le titre reçoit le focus à chaque changement d'écran (lecteurs d'écran), sans cadre */
+  h1:focus {
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
 }
 
 @layer components {
@@ -32,20 +50,30 @@
     @apply relative overflow-hidden rounded-sm bg-page pb-3 shadow-sm;
     background-image: linear-gradient(to right, transparent 2.75rem, var(--color-marge) 2.75rem, var(--color-marge) calc(2.75rem + 1px), transparent calc(2.75rem + 1px));
   }
+  /* Au moins une ligne de carnet de haut ; un nom long passe à la ligne au lieu d'être coupé */
   .ligne-carnet {
-    @apply relative flex h-12 items-end gap-3 border-b border-ligne pr-4 pb-2.5 pl-14;
+    @apply relative flex min-h-12 items-end gap-3 border-b border-ligne pt-3 pr-4 pb-2.5 pl-14;
+  }
+  /* Une feuille simple, sans lignes : pour les formulaires */
+  .feuille {
+    @apply rounded-sm bg-page shadow-sm;
   }
   .chiffre {
     font-variant-numeric: tabular-nums;
   }
+  /* Tout ce qui se touche fait au moins 44 px de haut */
   .bouton-encre {
-    @apply rounded-md bg-encre px-5 py-3 font-semibold text-page transition active:scale-[0.98] disabled:opacity-50;
+    @apply min-h-11 rounded-md bg-encre px-5 py-3 font-semibold text-page transition active:scale-[0.98] disabled:opacity-50;
   }
   .bouton-trait {
-    @apply rounded-md border border-encre/30 bg-page px-5 py-3 font-semibold transition active:scale-[0.98];
+    @apply min-h-11 rounded-md border border-encre/60 bg-page px-5 py-3 font-semibold transition active:scale-[0.98];
   }
+  .petit-bouton {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-encre/60 bg-page px-3 text-sm font-medium transition active:scale-[0.97] disabled:border-encre/20 disabled:text-crayon;
+  }
+  /* Champs en 16 px : sinon l'iPhone zoome à chaque saisie */
   .champ {
-    @apply rounded-md border border-encre/25 bg-page px-3 py-2.5 outline-none focus:border-encre;
+    @apply min-h-11 rounded-md border border-encre/60 bg-page px-3 py-2.5 text-base focus:border-encre;
   }
   .tampon {
     @apply inline-block -rotate-6 rounded border-2 border-tampon px-2 py-0.5 text-xs font-bold tracking-wider text-tampon uppercase;

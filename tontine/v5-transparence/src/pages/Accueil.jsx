@@ -1,7 +1,7 @@
 import { MENTION } from '../donnees.js'
 import { formatFCFA } from '../argent.js'
 import { formatJour } from '../dates.js'
-import { tourEnCours } from '../calcul.js'
+import { tourEnCours, membresActifs, attenduParTour } from '../calcul.js'
 import Caisse from '../composants/Caisse.jsx'
 
 export default function Accueil({ tontine, allerA }) {
@@ -10,7 +10,7 @@ export default function Accueil({ tontine, allerA }) {
   const beneficiaire = tour && membres.find((m) => m.id === tour.beneficiaireId)
   return (
     <section>
-      <p className="text-sm text-crayon">Tontine tournante · {membres.length} membres</p>
+      <p className="text-sm text-crayon">Tontine tournante · {membresActifs(tontine).length} membres</p>
       <h1 className="mt-1 text-3xl leading-tight font-semibold md:text-4xl">{nom}</h1>
 
       <div className="page-carnet mt-6">
@@ -22,23 +22,23 @@ export default function Accueil({ tontine, allerA }) {
         </div>
         <div className="ligne-carnet justify-between">
           <span>Caisse par tour</span>
-          <span className="chiffre font-semibold">{formatFCFA(montant * membres.length)}</span>
+          <span className="chiffre font-semibold">{formatFCFA(attenduParTour(tontine))}</span>
         </div>
         <div className="ligne-carnet justify-between">
           <span>Tours</span>
-          <span className="chiffre font-semibold">{tour ? `${tour.numero} sur ${tontine.tours.length}` : 'cycle terminé'}</span>
+          <span className="chiffre font-semibold">{tour ? `${tour.numero} sur ${tontine.tours.length}` : tontine.tours.length ? 'cycle terminé' : 'aucun membre'}</span>
         </div>
       </div>
 
       {tour && (
         <button onClick={() => allerA('tour')} className="feuille mt-6 block w-full p-5 text-left">
-          <p className="text-sm text-crayon first-letter:uppercase">
+          <span className="block text-sm text-crayon first-letter:uppercase">
             Tour {tour.numero} · {formatJour(tour.date)} · pour {beneficiaire?.nom}
-          </p>
-          <div className="mt-3">
+          </span>
+          <span className="mt-3 block">
             <Caisse tontine={tontine} numero={tour.numero} />
-          </div>
-          <p className="mt-4 text-sm font-semibold underline">Noter les cotisations</p>
+          </span>
+          <span className="mt-4 block text-sm font-semibold underline">Noter les cotisations</span>
         </button>
       )}
 

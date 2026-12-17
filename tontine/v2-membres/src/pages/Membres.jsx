@@ -40,7 +40,11 @@ export default function Membres({ tontine, enregistrer }) {
       <div className="mt-4">
         <ChampTelephone label="Téléphone (WhatsApp)" valeur={fiche.telephone} onChange={(telephone) => setFiche({ ...fiche, telephone })} />
       </div>
-      {erreur && <p className="mt-3 text-sm font-semibold text-tampon">{erreur}</p>}
+      {erreur && (
+        <p role="alert" className="mt-3 text-sm font-semibold text-tampon">
+          {erreur}
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap gap-2">
         <button onClick={valider} className="bouton-encre">
           {enCours === 'nouveau' ? 'Ajouter' : 'Enregistrer'}

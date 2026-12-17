@@ -24,3 +24,13 @@ La valeur de l'angle : **la confiance par la transparence**. Et de vrais message
 
 ## Pour la démo : le WhatsApp en vrai
 Avant la séance, remplacez dans Membres le téléphone de deux membres par les numéros de deux volontaires. « Rappel WhatsApp » ouvre WhatsApp vers le premier ; « Partager le point du tour » vous laisse choisir le groupe ou la discussion où l'envoyer.
+
+## Après la revue de code (17 décembre)
+Une relecture indépendante du code a trouvé ce qu'aucun test n'avait couvert, parce que personne n'avait posé la question :
+- **Changer la cotisation en cours de cycle réécrivait tout le passé** : la caisse et le bilan étaient recalculés avec le nouveau montant. Correction : chaque cotisation garde son montant, chaque remise le montant remis. Une question de terrain : « que se passe-t-il si le groupe décide de passer de 5 000 à 10 000 FCFA ? »
+- **Ajouter un membre après des remises** lui faisait toucher une caisse complète sans avoir cotisé aux premiers tours. Règle tranchée : un nouveau membre entre au prochain cycle.
+- **Retirer un membre effaçait ce qu'il avait versé.** Il reste désormais dans l'historique, « parti ».
+- **Le point du tour nommait ceux qui avaient payé** : dans un groupe de 10, on devinait les autres par élimination. Il ne donne plus que des chiffres. La règle de `CLAUDE.md` était respectée à la lettre, pas dans son esprit.
+- Ajouts : carnet vide, nouveau cycle, copie de sécurité, bouton « retour » du téléphone, écran de secours, accessibilité (contrastes, focus, zones de 44 px).
+
+**L'astuce** : faites relire le code par un regard neuf (une autre personne, ou une autre session de l'IA à qui on demande une revue critique). Les tests vérifient ce qu'on a pensé à demander ; la revue trouve ce qu'on n'a pas pensé à demander.

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   dateDuTour, attenduParTour, caisseDuTour, tourEnCours, retardataires,
-  tirageAuSort, peutRemettre, bilanMembres, nouvelleTontine, payer, remettre,
+  tirageAuSort, peutRemettre, bilanMembres, nouvelleTontine, payer, remettre, attenduDuTour,
 } from './calcul.js'
 
 // Un petit groupe : 4 membres, 5 000 FCFA par semaine, départ le lundi 4 janvier 2027.
@@ -95,4 +95,37 @@ test('payer deux fois le même tour ne compte qu’une fois', () => {
   t = payer(t, 1, 'a', 'especes', '2027-01-04')
   t = payer(t, 1, 'a', 'momo', '2027-01-05')
   assert.equal(caisseDuTour(t, 1), 5000)
+})
+
+// Ajoutés après la revue du 17 décembre.
+
+const cycleAvecDeuxRemises = () => {
+  let t = groupe()
+  for (const numero of [1, 2]) {
+    for (const id of ['a', 'b', 'c', 'd']) t = payer(t, numero, id, 'especes', '2027-01-04')
+    t = remettre(t, numero, '2027-01-04')
+  }
+  return t
+}
+
+test('changer la cotisation ne réécrit pas le passé', () => {
+  let t = cycleAvecDeuxRemises()
+  t = payer(t, 3, 'a', 'especes', '2027-01-18')
+  t = { ...t, montant: 10000 }
+  assert.equal(attenduDuTour(t, 1), 20000, 'caisse remise au tour 1 inchangée')
+  assert.equal(caisseDuTour(t, 3), 5000, 'la cotisation déjà notée garde son montant')
+  const c = bilanMembres(t).find((l) => l.id === 'c')
+  assert.equal(c.recu, 20000)
+})
+
+test('un tour ne se remet qu’une fois, et seulement le tour en cours', () => {
+  const t = cycleAvecDeuxRemises()
+  assert.throws(() => remettre(t, 1, '2027-02-01'), /déjà été remise/)
+  assert.throws(() => remettre(t, 4, '2027-02-01'), /pas le tour en cours/)
+})
+
+test('on ne note pas de cotisation sur un tour remis ni pour un inconnu', () => {
+  const t = cycleAvecDeuxRemises()
+  assert.equal(payer(t, 1, 'a', 'momo', '2027-01-05'), t)
+  assert.equal(payer(t, 3, 'zz', 'momo', '2027-01-18'), t)
 })

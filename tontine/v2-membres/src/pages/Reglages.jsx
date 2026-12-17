@@ -64,7 +64,11 @@ export default function Reglages({ tontine, enregistrer }) {
         )}
       </div>
 
-      {message && <p className={`mt-4 text-sm font-semibold ${message.erreur ? 'text-tampon' : ''}`}>{message.texte}</p>}
+      {message && (
+        <p role={message.erreur ? 'alert' : 'status'} className={`mt-4 text-sm font-semibold ${message.erreur ? 'text-tampon' : ''}`}>
+          {message.texte}
+        </p>
+      )}
       <button onClick={valider} className="bouton-encre mt-6 w-full md:w-auto">
         Enregistrer les règles
       </button>

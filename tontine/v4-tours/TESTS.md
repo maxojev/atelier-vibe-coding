@@ -17,3 +17,8 @@
 ## Le bilan et les règles
 - [ ] **9.** Le bilan. → Après la remise du tour 3, chaque membre a versé 15 000 et Grâce, Afiwa et Esther ont reçu 50 000.
 - [ ] **10.** Membres : je touche Grâce Agbodjan, « Retirer du groupe ». → Message « … a déjà reçu la caisse au tour 1 … Impossible de retirer ce membre du groupe. » ; elle reste dans le groupe.
+
+## Après la revue
+- [ ] **11.** Réglages, cotisation `10 000` en cours de tour (des cotisations sont notées). → Refusé ; si on la change au début d'un tour, les caisses déjà remises gardent leur montant dans le bilan.
+- [ ] **12.** Membres. → Plus de bouton d'ajout une fois une caisse remise : « un nouveau membre entrera au prochain cycle ».
+- [ ] **13.** Je retire un membre qui n'a pas encore reçu. → Il passe sous « Ont quitté le groupe » et garde dans le bilan ce qu'il a versé.

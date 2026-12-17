@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   dateDuTour, attenduParTour, caisseDuTour, tourEnCours, retardataires,
   tirageAuSort, peutRemettre, bilanMembres, nouvelleTontine, payer, remettre, synchroniser,
+  attenduDuTour, verifierChangementRegles, membresActifs, nouveauCycle,
 } from './calcul.js'
 
 // Un petit groupe : 4 membres, 5 000 FCFA par semaine, départ le lundi 4 janvier 2027.
@@ -119,4 +120,72 @@ test("un membre retiré n'est plus compté dans la caisse du tour en cours", () 
   t = synchroniser({ ...t, membres: t.membres.filter((m) => m.id !== 'd') })
   assert.equal(caisseDuTour(t, 1), 5000)
   assert.equal(attenduParTour(t), 15000)
+})
+
+// --- Revue du 17 décembre : montants figés, membres partis, garde-fous ---
+
+const cycleAvecDeuxRemises = () => {
+  let t = groupe()
+  for (const numero of [1, 2]) {
+    for (const id of ['a', 'b', 'c', 'd']) t = payer(t, numero, id, 'especes', '2027-01-04')
+    t = remettre(t, numero, '2027-01-04')
+  }
+  return t
+}
+
+test('changer la cotisation ne réécrit pas le passé', () => {
+  let t = cycleAvecDeuxRemises()
+  t = payer(t, 3, 'a', 'especes', '2027-01-18')
+  t = { ...t, montant: 10000 }
+  assert.equal(attenduDuTour(t, 1), 20000, 'caisse remise au tour 1 inchangée')
+  assert.equal(caisseDuTour(t, 3), 5000, 'la cotisation déjà notée garde son montant')
+  const c = bilanMembres(t).find((l) => l.id === 'c')
+  assert.equal(c.recu, 20000)
+  assert.equal(c.verse, 10000)
+})
+
+test('verifierChangementRegles protège le tour en cours et les dates du cycle', () => {
+  let t = cycleAvecDeuxRemises()
+  assert.equal(verifierChangementRegles(t, { ...t, montant: 10000 }), null, 'aucune cotisation notée au tour 3 : permis')
+  t = payer(t, 3, 'a', 'especes', '2027-01-18')
+  assert.match(verifierChangementRegles(t, { ...t, montant: 10000 }), /déjà notées pour ce tour/)
+  assert.match(verifierChangementRegles(t, { ...t, rythme: 'mois' }), /ne peut plus changer le rythme ni la date de départ/)
+  assert.equal(verifierChangementRegles(groupe(), { ...groupe(), rythme: 'mois' }), null)
+})
+
+test('un tour ne se remet qu’une fois, et seulement le tour en cours', () => {
+  const t = cycleAvecDeuxRemises()
+  assert.throws(() => remettre(t, 1, '2027-02-01'), /déjà été remise/)
+  assert.throws(() => remettre(t, 4, '2027-02-01'), /pas le tour en cours/)
+})
+
+test('on ne note pas de cotisation sur un tour remis ni pour un inconnu', () => {
+  const t = cycleAvecDeuxRemises()
+  assert.equal(payer(t, 1, 'a', 'momo', '2027-01-05'), t)
+  assert.equal(payer(t, 3, 'zz', 'momo', '2027-01-18'), t)
+})
+
+test('un membre qui part reste dans l’historique avec ce qu’il a versé', () => {
+  let t = groupe()
+  t = payer(t, 1, 'd', 'momo', '2027-01-04')
+  t = synchroniser({ ...t, membres: t.membres.map((m) => (m.id === 'd' ? { ...m, parti: true } : m)) })
+  assert.equal(membresActifs(t).length, 3)
+  assert.equal(attenduParTour(t), 15000)
+  assert.equal(caisseDuTour(t, 1), 0, 'sa cotisation du tour ouvert ne compte plus (à lui rembourser)')
+  assert.ok(t.membres.find((m) => m.id === 'd'), 'il reste connu')
+  assert.deepEqual(t.tours.map((tour) => tour.beneficiaireId), ['c', 'a', 'b'])
+})
+
+test('nouveauCycle : mêmes membres, même ordre, tours remis à zéro, ancien cycle archivé', () => {
+  let t = groupe()
+  for (let numero = 1; numero <= 4; numero++) {
+    for (const id of ['a', 'b', 'c', 'd']) t = payer(t, numero, id, 'especes', '2027-01-04')
+    t = remettre(t, numero, '2027-01-04')
+  }
+  const suivant = nouveauCycle(t)
+  assert.equal(suivant.debut, '2027-02-01', 'le cycle suivant commence une période après le dernier tour')
+  assert.deepEqual(suivant.tours.map((tour) => tour.beneficiaireId), ['c', 'a', 'd', 'b'])
+  assert.equal(suivant.tours.every((tour) => !tour.remisLe && Object.keys(tour.paiements).length === 0), true)
+  assert.equal(suivant.cycles.length, 1)
+  assert.equal(suivant.cycles[0].tours.length, 4)
 })
