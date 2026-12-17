@@ -11,7 +11,9 @@
   ],
   "scripts": {
     "coiffeur": "npm run dev -w coiffeur-atelier -- --host",
+    "etape": "node scripts/etape.mjs",
     "secours": "node scripts/secours.mjs",
+    "propager": "node scripts/propager.mjs",
     "test": "node --test"
   }
 }
