@@ -1,9 +1,9 @@
 // Prise de rendez-vous en 3 écrans : le service, le jour et l'heure, les coordonnées.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { services, exemplesFermetures } from '../donnees.js'
 import { formatFCFA } from '../argent.js'
 import { formatDuree } from '../temps.js'
-import { joursOuverts, formatJour, premierCreneauLibre } from '../creneaux.js'
+import { joursOuverts, formatJour, premierCreneauLibre, etatDuJour } from '../creneaux.js'
 import { verifierCoordonnees, creerRendezVous } from '../rendezvous.js'
 import { lireRendezVous, ecrireRendezVous } from '../stockage.js'
 import ChoixCreneau from '../composants/ChoixCreneau.jsx'
@@ -11,8 +11,11 @@ import ChampTelephone from '../composants/ChampTelephone.jsx'
 
 const TITRES = { 1: 'Choisissez un service', 2: 'Choisissez un créneau', 3: 'Vos coordonnées' }
 
+// L'étape est aussi notée dans l'adresse (#rendez-vous/2) : le bouton « retour » du téléphone revient à l'étape précédente.
+const etapeDeLAdresse = () => Number(window.location.hash.split('/')[1]) || 1
+
 export default function RendezVous() {
-  const [etape, setEtape] = useState(1)
+  const [etapeDemandee, setEtapeDemandee] = useState(etapeDeLAdresse)
   const [serviceId, setServiceId] = useState(null)
   const [date, setDate] = useState(null)
   const [heure, setHeure] = useState(null)
@@ -22,7 +25,30 @@ export default function RendezVous() {
   const [confirme, setConfirme] = useState(null)
 
   const service = services.find((s) => s.id === serviceId)
+  // Sans service choisi (retour arrière, rechargement), on revient au choix du service.
+  const etape = service ? etapeDemandee : 1
+
+  useEffect(() => {
+    const surRetour = () => setEtapeDemandee(etapeDeLAdresse())
+    window.addEventListener('popstate', surRetour)
+    return () => window.removeEventListener('popstate', surRetour)
+  }, [])
+
+  // Nouvelle étape : en haut de la page, et le titre reçoit le focus (annoncé par les lecteurs d'écran).
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const titre = document.querySelector('main h1')
+    titre?.setAttribute('tabindex', '-1')
+    titre?.focus({ preventScroll: true })
+  }, [etape, confirme])
+
+  function setEtape(n) {
+    window.history.pushState(null, '', `#rendez-vous/${n}`)
+    setEtapeDemandee(n)
+  }
+
   const jours = joursOuverts(new Date(), 6)
+  const dateAffichee = jours.includes(date) ? date : jours[0]
   const fermetures = exemplesFermetures()
   const rendezVous = lireRendezVous()
   const premier = service && premierCreneauLibre(jours, service.duree, rendezVous, fermetures)
@@ -39,6 +65,12 @@ export default function RendezVous() {
   function confirmer() {
     const probleme = verifierCoordonnees(nom, telephone)
     if (probleme) return setErreur(probleme)
+    // Entre-temps, le créneau a pu être pris ou être passé : on revérifie avant d'enregistrer.
+    if (!etatDuJour(date, service.duree, lireRendezVous(), fermetures).libres.includes(heure)) {
+      setHeure(null)
+      setEtape(2)
+      return setErreur("Ce créneau n'est plus libre : choisissez-en un autre.")
+    }
     const rdv = creerRendezVous({ service, date, heure, nom, telephone })
     ecrireRendezVous([...lireRendezVous(), rdv])
     setConfirme(rdv)
@@ -47,6 +79,7 @@ export default function RendezVous() {
   function recommencer() {
     setEtape(1)
     setServiceId(null)
+    setDate(null)
     setHeure(null)
     setErreur(null)
     setConfirme(null)
@@ -74,7 +107,7 @@ export default function RendezVous() {
       <div>
         <div className="flex items-center justify-between text-sm text-discret">
           {etape > 1 ? (
-            <button onClick={() => setEtape(etape - 1)} className="-ml-2 px-2 py-2">
+            <button onClick={() => window.history.back()} className="-ml-2 min-h-11 px-2">
               ← Retour
             </button>
           ) : (
@@ -132,15 +165,24 @@ export default function RendezVous() {
               service={service}
               rendezVous={rendezVous}
               fermetures={fermetures}
-              date={date}
+              date={dateAffichee}
               heure={heure}
               onDate={(j) => {
                 setDate(j)
                 setHeure(null)
               }}
-              onHeure={setHeure}
+              onHeure={(h) => {
+                setDate(dateAffichee)
+                setHeure(h)
+                setErreur(null)
+              }}
             />
           </div>
+          {erreur && (
+            <p role="alert" className="mt-6 text-sm font-semibold">
+              {erreur}
+            </p>
+          )}
           <button onClick={() => setEtape(3)} disabled={!heure} className="bouton-principal mt-8 w-full py-3.5">
             Continuer
           </button>
@@ -157,7 +199,11 @@ export default function RendezVous() {
             </label>
             <ChampTelephone label="Votre téléphone" valeur={telephone} onChange={setTelephone} />
           </div>
-          {erreur && <p className="mt-4 text-sm font-semibold">{erreur}</p>}
+          {erreur && (
+            <p role="alert" className="mt-4 text-sm font-semibold">
+              {erreur}
+            </p>
+          )}
           <button onClick={confirmer} className="bouton-principal mt-8 w-full py-3.5">
             Envoyer la demande
           </button>

@@ -3,7 +3,8 @@ import { formatJour, partiesJour, etatDuJour } from '../creneaux.js'
 
 export default function ChoixCreneau({ jours, service, rendezVous, fermetures, date, heure, onDate, onHeure }) {
   const etats = Object.fromEntries(jours.map((j) => [j, etatDuJour(j, service.duree, rendezVous, fermetures)]))
-  const etat = etats[date]
+  // Page restée ouverte après minuit : le jour choisi n'est plus proposé, on montre le premier jour.
+  const etat = etats[date] ?? etats[jours[0]]
   const matin = etat.tous.filter((h) => h < '12:00')
   const apresMidi = etat.tous.filter((h) => h >= '12:00')
 
@@ -14,7 +15,9 @@ export default function ChoixCreneau({ jours, service, rendezVous, fermetures, d
         key={h}
         disabled={!libre}
         onClick={() => onHeure(h)}
-        className={`choix py-2.5 text-sm ${h === heure ? 'choix-actif' : ''} disabled:border-transparent disabled:bg-fond disabled:text-discret disabled:line-through`}
+        aria-pressed={h === heure}
+        aria-label={libre ? h.replace(':', 'h') : `${h.replace(':', 'h')}, déjà pris`}
+        className={`choix py-2.5 text-sm ${h === heure ? 'choix-actif' : ''} ${libre ? '' : 'indisponible line-through'}`}
       >
         {h.replace(':', 'h')}
       </button>
@@ -32,7 +35,9 @@ export default function ChoixCreneau({ jours, service, rendezVous, fermetures, d
             <button
               key={j}
               onClick={() => onDate(j)}
-              className={`choix flex w-[4.5rem] shrink-0 flex-col items-center py-3 md:w-auto ${j === date ? 'choix-actif' : ''} ${indisponible && j !== date ? 'opacity-50' : ''}`}
+              aria-pressed={j === date}
+              aria-label={`${formatJour(j)}, ${e.ferme ? 'fermé' : e.libres.length === 0 ? 'complet' : `${e.libres.length} créneaux libres`}`}
+              className={`choix flex w-[4.5rem] shrink-0 flex-col items-center py-3 md:w-auto ${j === date ? 'choix-actif' : indisponible ? 'indisponible' : ''}`}
             >
               <span className="text-xs">{jour}</span>
               <span className="text-xl font-semibold">{numero}</span>
