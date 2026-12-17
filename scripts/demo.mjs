@@ -32,7 +32,9 @@ if (!process.argv.includes('--sans-construire')) {
   for (const dossier of versions) {
     const n = parseInt(dossier.slice(1))
     process.stdout.write(`Construction de la v${n}… `)
-    const resultat = spawnSync('npm', ['run', 'build', '-w', `tontine-v${n}`, '--', '--base', `/v${n}/`, '--outDir', path.join(sortie, `v${n}`), '--emptyOutDir', '--logLevel', 'error'], {
+    // Chemin relatif au dossier de la version : pas d'espace à protéger (Windows : « C:\Users\Jean Dupont\… »).
+    const dossierSortie = path.relative(path.join(dossierTontine, dossier), path.join(sortie, `v${n}`))
+    const resultat = spawnSync('npm', ['run', 'build', '-w', `tontine-v${n}`, '--', '--base', `/v${n}/`, '--outDir', dossierSortie, '--emptyOutDir', '--logLevel', 'error'], {
       cwd: racine,
       stdio: ['ignore', 'ignore', 'inherit'],
       shell: process.platform === 'win32',
@@ -85,9 +87,17 @@ ${numeros.filter((n) => n !== derniere).map(carte).join('\n')}
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' }
 
 const serveur = http.createServer((requete, reponse) => {
-  const chemin = decodeURIComponent(new URL(requete.url, 'http://x').pathname)
+  // Une adresse mal formée (envoyée par n'importe quel téléphone du Wi-Fi) ne doit pas arrêter la démonstration.
+  let chemin
+  try {
+    chemin = decodeURIComponent(new URL(requete.url, 'http://x').pathname)
+  } catch {
+    reponse.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' }).end('Adresse invalide')
+    return
+  }
   let fichier = path.normalize(path.join(sortie, chemin))
-  if (!fichier.startsWith(sortie)) {
+  // On ne sert que ce qui est dans le dossier de la démonstration.
+  if (path.relative(sortie, fichier).startsWith('..')) {
     reponse.writeHead(403).end()
     return
   }
@@ -98,6 +108,16 @@ const serveur = http.createServer((requete, reponse) => {
   }
   reponse.writeHead(200, { 'content-type': TYPES[path.extname(fichier)] ?? 'application/octet-stream' })
   fs.createReadStream(fichier).pipe(reponse)
+})
+
+serveur.on('error', (erreur) => {
+  if (erreur.code === 'EADDRINUSE') {
+    console.error(`\nLe port ${PORT} est déjà utilisé (la démonstration tourne peut-être déjà dans une autre fenêtre).`)
+    console.error(`Fermez-la, ou lancez sur un autre port : PORT=5181 npm run demo\n`)
+  } else {
+    console.error(`\nLe serveur de démonstration n'a pas pu démarrer : ${erreur.message}\n`)
+  }
+  process.exit(1)
 })
 
 serveur.listen(PORT, '0.0.0.0', () => {
