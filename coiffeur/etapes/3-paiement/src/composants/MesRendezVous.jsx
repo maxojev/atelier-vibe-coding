@@ -40,7 +40,7 @@ export default function MesRendezVous() {
             {rdv.statut === 'validé' && (
               <Paiement
                 rdv={rdv}
-                onPaye={(paiement) => enregistrer(modifierRendezVous(tous, rdv.id, { paiement, statut: 'réservé' }))}
+                onPaye={(paiement) => enregistrer(modifierRendezVous(lireRendezVous(), rdv.id, { paiement, statut: 'réservé' }))}
               />
             )}
 

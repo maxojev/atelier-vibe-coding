@@ -37,7 +37,11 @@ export default function ReglageWhatsApp() {
       <button onClick={enregistrer} className="bouton-principal mt-3 w-full py-3 text-sm md:w-auto md:px-6">
         Enregistrer
       </button>
-      {message && <p className="mt-2 text-sm">{message}</p>}
+      {message && (
+        <p role="status" className="mt-2 text-sm">
+          {message}
+        </p>
+      )}
       <p className="mt-3 text-xs text-discret">
         {NOTE_ORDINATEUR}
       </p>

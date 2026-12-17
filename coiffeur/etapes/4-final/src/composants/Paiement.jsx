@@ -30,7 +30,7 @@ export default function Paiement({ rdv, onPaye }) {
       </p>
       <div className="mt-3 flex gap-2">
         {OPERATEURS.map((o) => (
-          <button key={o} onClick={() => setOperateur(o)} className={`flex-1 choix py-2 text-sm ${o === operateur ? 'choix-actif' : ''}`}>
+          <button key={o} onClick={() => setOperateur(o)} disabled={enCours} aria-pressed={o === operateur} className={`flex-1 choix py-2 text-sm ${o === operateur ? 'choix-actif' : ''}`}>
             {o}
           </button>
         ))}
@@ -39,7 +39,11 @@ export default function Paiement({ rdv, onPaye }) {
         Numéro {operateur}
         <input value={numero} onChange={(e) => setNumero(e.target.value)} inputMode="tel" className="mt-1 w-full champ" />
       </label>
-      {erreur && <p className="mt-2 font-semibold">{erreur}</p>}
+      {erreur && (
+        <p role="alert" className="mt-2 font-semibold">
+          {erreur}
+        </p>
+      )}
       <button onClick={payer} disabled={enCours} className="mt-3 w-full bouton-principal py-3">
         {enCours ? 'Validez sur votre téléphone…' : `Payer ${formatFCFA(acompte)}`}
       </button>

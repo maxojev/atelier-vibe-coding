@@ -5,7 +5,7 @@ import { formatFCFA } from './argent.js'
 const quand = (rdv) => `le ${formatJour(rdv.date)} à ${rdv.heure.replace(':', 'h')}`
 
 export function messageAuSalon(rdv, serviceNom) {
-  return `Bonjour, c'est ${rdv.nom}. J'ai réservé ${serviceNom} ${quand(rdv)}.`
+  return `Bonjour, c'est ${rdv.nom}. J'ai demandé un rendez-vous pour ${serviceNom} ${quand(rdv)}.`
 }
 
 export function messageRappel(rdv, serviceNom, nomSalon) {

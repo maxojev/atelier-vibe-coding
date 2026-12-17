@@ -7,7 +7,7 @@ const rdv = { date: '2027-01-05', heure: '10:00', nom: 'Afi Mensah', prix: 5000 
 test('messageAuSalon résume le rendez-vous', () => {
   assert.equal(
     messageAuSalon(rdv, 'Tresses simples'),
-    "Bonjour, c'est Afi Mensah. J'ai réservé Tresses simples le mardi 5 janvier à 10h00.",
+    "Bonjour, c'est Afi Mensah. J'ai demandé un rendez-vous pour Tresses simples le mardi 5 janvier à 10h00.",
   )
 })
 
